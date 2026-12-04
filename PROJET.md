@@ -1,6 +1,8 @@
 # Projet de l'équipe n° 3 : le registre d'un comptoir de Passeurs (thème A)
 
+
 Nom de notre comptoir : Comptoirs des Gooneurs skibidi
+
 
 ## Vision
 
@@ -81,3 +83,4 @@ Elles sont comprises dans les 15 à 20 h de charge d'équipe.
 Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 
 - JJ/MM/AAAA : à compléter.
+
