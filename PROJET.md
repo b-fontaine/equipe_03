@@ -1,6 +1,6 @@
-# Projet de l'équipe n° X : le registre d'un comptoir de Passeurs (thème A)
+# Projet de l'équipe n° 3 : le registre d'un comptoir de Passeurs (thème A)
 
-Nom de notre comptoir : à compléter par l'équipe.
+Nom de notre comptoir : Comptoirs des Gooneurs skibidi
 
 ## Vision
 
