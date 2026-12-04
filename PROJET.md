@@ -1,6 +1,6 @@
 # Projet de l'équipe n° X : le registre d'un comptoir de Passeurs (thème A)
 
-Nom de notre comptoir : à compléter par l'équipe.
+Nom de notre comptoir : Auberge de la jeunesse
 
 ## Vision
 
@@ -82,5 +82,3 @@ Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 
 - JJ/MM/AAAA : à compléter.
 
-
-#caca
