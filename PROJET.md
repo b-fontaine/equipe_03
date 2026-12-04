@@ -1,8 +1,6 @@
 # Projet de l'équipe n° 3 : le registre d'un comptoir de Passeurs (thème A)
 
-
-Nom de notre comptoir : Comptoirs des Gooneurs skibidi
-
+Nom de notre comptoir : L'octroi de Cendrelune
 
 ## Vision
 
@@ -53,12 +51,16 @@ Critères d'acceptation :
 À compléter. Dans une équipe de 3, les rôles se cumulent ; dans une équipe de 5, le dernier rôle s'ajoute. Dans tous les cas, chacun relit au moins une PR d'un autre.
 
 | Rôle | Ce qu'il tient | Identifiant GitHub |
-|---|---|---|
-| Gardien produit et conformité | ce fichier, `docs/monde.md`, les cas d'acceptation, la fiche de conformité | à compléter |
-| Gardien des données | modèle, migrations, seed, import CSV | à compléter |
-| Gardien du harnais et de la CI | `AGENTS.md`, garde-fous de l'agent (permissions et hooks : `.claude/settings.json`, `.agents/hooks.json`), GitHub Actions, test d'architecture sur l'aléa | à compléter |
-| Gardien conformité (équipe de 4 ou 5) | fiche, pseudonymisation, originalité du monde, contact avec le RSSI | à compléter |
-| Gardien de la démonstration (équipe de 5) | README testé à froid, lexique et jeu de données de soutenance, scénario de démonstration | à compléter |
+
+| Gardien produit et conformité | ce fichier, `docs/monde.md`, les cas d'acceptation, la fiche de conformité | mathieucampinchi1 |
+
+| Gardien des données | modèle, migrations, seed, import CSV | Drago1809 |
+
+| Gardien du harnais et de la CI | `AGENTS.md`, garde-fous de l'agent (permissions et hooks : `.claude/settings.json`, `.agents/hooks.json`), GitHub Actions, test d'architecture sur l'aléa | tanguy-29 |
+
+| Gardien conformité (équipe de 4 ou 5) | fiche, pseudonymisation, originalité du monde, contact avec le RSSI | tomhondamontesa-ai |
+
+| Gardien de la démonstration (équipe de 5) | README testé à froid, lexique et jeu de données de soutenance, scénario de démonstration | Waarlaxx |
 
 ## Mesures de conformité obligatoires
 
@@ -84,3 +86,4 @@ Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 
 - JJ/MM/AAAA : à compléter.
 
+Modifications
