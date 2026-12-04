@@ -1,6 +1,6 @@
 # Projet de l'équipe n° X : le registre d'un comptoir de Passeurs (thème A)
 
-Nom de notre comptoir : à compléter par l'équipe.
+Nom de notre comptoir : Auberge de la jeunesse
 
 ## Vision
 
@@ -81,3 +81,4 @@ Elles sont comprises dans les 15 à 20 h de charge d'équipe.
 Une ligne par décision : date, ce qui est décidé, qui a décidé, pourquoi.
 
 - JJ/MM/AAAA : à compléter.
+
