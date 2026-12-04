@@ -1,7 +1,7 @@
 # Projet de l'équipe n° 3 : le registre d'un comptoir de Passeurs (thème A)
 
 
-Nom de notre comptoir : Comptoirs des Gooneurs skibidi
+Nom de notre comptoir : Comptoir à louer
 
 
 ## Vision
