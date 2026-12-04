@@ -1,5 +1,7 @@
 // Tests de l'écran des jets : message de refus à chaque tentative, puis règles d'accessibilité.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:projet_fil_rouge/features/passeurs/presentation/inscription_page.dart';
 
 import '../../../helpers/ouvrir_application.dart';
 
@@ -23,6 +25,17 @@ void main() {
     await tester.tap(find.text('Vider l’historique'));
     await tester.pumpAndSettle();
     expect(find.text(messageDeRefus), findsOneWidget);
+  });
+
+  testWidgets('le bouton « Inscrire un passeur » ouvre l’écran d’inscription', (
+    tester,
+  ) async {
+    await ouvrirApplication(tester);
+
+    await tester.tap(find.byKey(const Key('ouvrir_inscription')));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(InscriptionPage), findsOneWidget);
   });
 
   Future<void> verifierLesReglesDAccessibilite(WidgetTester tester) async {

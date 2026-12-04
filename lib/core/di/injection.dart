@@ -9,6 +9,10 @@ import '../../features/jets/domain/usecases/lancer_un_de.dart';
 import '../../features/jets/domain/usecases/lire_historique.dart';
 import '../../features/jets/domain/usecases/vider_historique.dart';
 import '../../features/jets/presentation/jets_cubit.dart';
+import '../../features/passeurs/data/passeurs_repository_drift.dart';
+import '../../features/passeurs/domain/repositories/passeurs_repository.dart';
+import '../../features/passeurs/domain/usecases/inscrire_un_passeur.dart';
+import '../../features/passeurs/presentation/inscription_cubit.dart';
 import '../data/base_de_donnees.dart';
 import '../data/horloge_systeme.dart';
 import '../domain/roles/utilisateur_courant.dart';
@@ -48,5 +52,14 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
       lireHistorique: sl(),
       viderHistorique: sl(),
     ),
+  );
+
+  // Feature passeurs : data, puis domain, puis presentation.
+  sl.registerLazySingleton<PasseursRepository>(
+    () => PasseursRepositoryDrift(sl()),
+  );
+  sl.registerFactory<InscrireUnPasseur>(() => InscrireUnPasseur(sl(), sl()));
+  sl.registerFactory<InscriptionCubit>(
+    () => InscriptionCubit(inscrireUnPasseur: sl()),
   );
 }
