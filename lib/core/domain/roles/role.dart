@@ -1,8 +1,11 @@
-// Les deux rôles de démonstration. Chaque équipe les remplace par ceux de son thème.
+// Rôles. Meneur et joueur servent à la fonctionnalité jets (à retirer en version 2) ;
+// greffier et passeur sont ceux du thème du comptoir.
 
 enum Role {
   meneur('Meneur'),
-  joueur('Joueur');
+  joueur('Joueur'),
+  greffier('Greffier'),
+  passeur('Passeur');
 
   const Role(this.libelle);
 
