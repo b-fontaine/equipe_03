@@ -8,6 +8,8 @@ import '../../passeurs/presentation/inscription_cubit.dart';
 import '../../passeurs/presentation/inscription_page.dart';
 import '../../routes/presentation/routes_cubit.dart';
 import '../../routes/presentation/routes_page.dart';
+import '../../traversees/presentation/traversees_cubit.dart';
+import '../../traversees/presentation/traversees_page.dart';
 import '../domain/entities/jet.dart';
 import 'jets_cubit.dart';
 import 'jets_state.dart';
@@ -94,6 +96,17 @@ class _Contenu extends StatelessWidget {
                   ),
                 ),
                 child: const Text('Routes du comptoir'),
+              ),
+              OutlinedButton(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => BlocProvider(
+                      create: (_) => sl<TraverseesCubit>()..charger(),
+                      child: const TraverseesPage(),
+                    ),
+                  ),
+                ),
+                child: const Text('Traversées'),
               ),
             ],
           ),

@@ -11,14 +11,18 @@ import '../../features/jets/domain/usecases/vider_historique.dart';
 import '../../features/jets/presentation/jets_cubit.dart';
 import '../../features/passeurs/data/passeurs_repository_drift.dart';
 import '../../features/passeurs/domain/repositories/passeurs_repository.dart';
+import '../../features/passeurs/domain/usecases/accorder_un_repos.dart';
 import '../../features/passeurs/domain/usecases/inscrire_un_passeur.dart';
+import '../../features/passeurs/domain/usecases/lister_les_passeurs.dart';
 import '../../features/passeurs/presentation/inscription_cubit.dart';
 import '../../features/routes/data/routes_repository_drift.dart';
 import '../../features/routes/domain/repositories/routes_repository.dart';
 import '../../features/routes/domain/usecases/lister_les_routes.dart';
 import '../../features/routes/domain/usecases/ouvrir_une_route.dart';
 import '../../features/routes/presentation/routes_cubit.dart';
+import '../../features/traversees/domain/usecases/juger_la_traversee_au_registre.dart';
 import '../../features/traversees/domain/usecases/juger_une_traversee.dart';
+import '../../features/traversees/presentation/traversees_cubit.dart';
 import '../data/base_de_donnees.dart';
 import '../data/horloge_systeme.dart';
 import '../domain/roles/utilisateur_courant.dart';
@@ -65,6 +69,8 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
     () => PasseursRepositoryDrift(sl()),
   );
   sl.registerFactory<InscrireUnPasseur>(() => InscrireUnPasseur(sl(), sl()));
+  sl.registerFactory<ListerLesPasseurs>(() => ListerLesPasseurs(sl()));
+  sl.registerFactory<AccorderUnRepos>(() => AccorderUnRepos(sl(), sl()));
   sl.registerFactory<InscriptionCubit>(
     () => InscriptionCubit(inscrireUnPasseur: sl()),
   );
@@ -77,6 +83,17 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
     () => RoutesCubit(ouvrirUneRoute: sl(), listerLesRoutes: sl()),
   );
 
-  // Feature traversees : domain seulement (pas de données pour la story 3).
+  // Feature traversees : jugement et mise à jour du souffle au registre.
   sl.registerFactory<JugerUneTraversee>(() => JugerUneTraversee(sl()));
+  sl.registerFactory<JugerLaTraverseeAuRegistre>(
+    () => JugerLaTraverseeAuRegistre(sl(), sl()),
+  );
+  sl.registerFactory<TraverseesCubit>(
+    () => TraverseesCubit(
+      listerLesPasseurs: sl(),
+      listerLesRoutes: sl(),
+      juger: sl(),
+      accorderUnRepos: sl(),
+    ),
+  );
 }
