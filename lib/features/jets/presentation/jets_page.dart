@@ -6,6 +6,8 @@ import '../../../core/di/injection.dart';
 import '../../../core/presentation/selecteur_de_role.dart';
 import '../../passeurs/presentation/inscription_cubit.dart';
 import '../../passeurs/presentation/inscription_page.dart';
+import '../../routes/presentation/routes_cubit.dart';
+import '../../routes/presentation/routes_page.dart';
 import '../domain/entities/jet.dart';
 import 'jets_cubit.dart';
 import 'jets_state.dart';
@@ -80,6 +82,18 @@ class _Contenu extends StatelessWidget {
                   ),
                 ),
                 child: const Text('Inscrire un passeur'),
+              ),
+              OutlinedButton(
+                key: const Key('ouvrir_routes'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => BlocProvider(
+                      create: (_) => sl<RoutesCubit>()..charger(),
+                      child: const RoutesPage(),
+                    ),
+                  ),
+                ),
+                child: const Text('Routes du comptoir'),
               ),
             ],
           ),
