@@ -16,4 +16,4 @@ Une entrée par décision ou par apprentissage : date, ce qui a été décidé o
 
 4/12 : La dernière fois nous avons reglé nos problème github
 4/12 : Nous avons fait la mise à jour / personnalisation du fichier projet.md
-4/12 : Nous avons commencé une première user story (N°1 en local sur le pc de tanguy)
+4/12 : Nous avons commencé une première user story (N°1 en local sur le PC d'un membre de l'équipe)
