@@ -5,6 +5,7 @@ import '../../../../core/domain/roles/utilisateur_courant.dart';
 import '../../../passeurs/domain/entities/passeur.dart';
 import '../entities/jugement.dart';
 import '../entities/route_de_traversee.dart';
+import '../regles/eclat_de_lune.dart';
 import '../regles/juger_la_traversee.dart';
 
 class JugerUneTraversee {
@@ -15,13 +16,14 @@ class JugerUneTraversee {
   final UtilisateurCourant _utilisateur;
 
   /// Juge la traversée de [passeur] sur [route] avec l'éclat de lune [eclat].
-  /// Lève [AccesRefuse] si le rôle n'est pas greffier.
+  /// Lève [AccesRefuse] si le rôle n'est pas greffier, [EclatHorsBornes] si l'éclat n'est pas de 1 à 20.
   Jugement call({
     required Passeur passeur,
     required RouteDeTraversee route,
     required int eclat,
   }) {
     garde.verifier(_utilisateur);
+    verifierEclat(eclat);
     final total = totalDeLaTraversee(
       passeur: passeur,
       route: route,
@@ -29,7 +31,11 @@ class JugerUneTraversee {
     );
     return Jugement(
       total: total,
-      passage: passageDe(total: total, peril: route.peril),
+      passage: passageDeLaTraversee(
+        total: total,
+        peril: route.peril,
+        eclat: eclat,
+      ),
     );
   }
 }

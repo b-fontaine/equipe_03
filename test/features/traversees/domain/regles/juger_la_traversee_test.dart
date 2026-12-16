@@ -38,4 +38,37 @@ void main() {
       expect(passageDe(total: 16, peril: 17), Passage.rompue);
     });
   });
+
+  group('passageDeLaTraversee : lunes franches', () {
+    test(
+      'une pleine lune (éclat 20) fait passer la traversée, même sous le péril',
+      () {
+        expect(
+          passageDeLaTraversee(total: 26, peril: 100, eclat: 20),
+          Passage.tenuePleineLune,
+        );
+      },
+    );
+
+    test(
+      'une lune noire (éclat 1) rompt la traversée, même au-dessus du péril',
+      () {
+        expect(
+          passageDeLaTraversee(total: 7, peril: 1, eclat: 1),
+          Passage.rompueLuneNoire,
+        );
+      },
+    );
+
+    test('hors lunes franches, le passage suit le total', () {
+      expect(
+        passageDeLaTraversee(total: 17, peril: 17, eclat: 10),
+        Passage.tenue,
+      );
+      expect(
+        passageDeLaTraversee(total: 16, peril: 17, eclat: 10),
+        Passage.rompue,
+      );
+    });
+  });
 }
