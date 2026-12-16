@@ -16,13 +16,15 @@ class JugerUneTraversee {
   final UtilisateurCourant _utilisateur;
 
   /// Juge la traversée de [passeur] sur [route] avec l'éclat de lune [eclat].
-  /// Lève [AccesRefuse] si le rôle n'est pas greffier, [EclatHorsBornes] si l'éclat n'est pas de 1 à 20.
+  /// Lève [AccesRefuse], [PasseurEpuise] ou [EclatHorsBornes] si le
+  /// jugement est refusé.
   Jugement call({
     required Passeur passeur,
     required RouteDeTraversee route,
     required int eclat,
   }) {
     garde.verifier(_utilisateur);
+    if (passeur.estEpuise) throw const PasseurEpuise();
     verifierEclat(eclat);
     final total = totalDeLaTraversee(
       passeur: passeur,
@@ -38,4 +40,11 @@ class JugerUneTraversee {
       ),
     );
   }
+}
+
+class PasseurEpuise implements Exception {
+  const PasseurEpuise();
+
+  @override
+  String toString() => 'Ce passeur est épuisé. Accordez-lui un repos.';
 }

@@ -22,6 +22,8 @@ class Passeur extends Equatable {
   /// Souffle restant du passeur.
   final int souffle;
 
+  bool get estEpuise => souffle == 0;
+
   /// Rang du passeur sur sa voie.
   final int rang;
 
