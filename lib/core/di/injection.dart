@@ -13,6 +13,11 @@ import '../../features/passeurs/data/passeurs_repository_drift.dart';
 import '../../features/passeurs/domain/repositories/passeurs_repository.dart';
 import '../../features/passeurs/domain/usecases/inscrire_un_passeur.dart';
 import '../../features/passeurs/presentation/inscription_cubit.dart';
+import '../../features/routes/data/routes_repository_drift.dart';
+import '../../features/routes/domain/repositories/routes_repository.dart';
+import '../../features/routes/domain/usecases/lister_les_routes.dart';
+import '../../features/routes/domain/usecases/ouvrir_une_route.dart';
+import '../../features/routes/presentation/routes_cubit.dart';
 import '../../features/traversees/domain/usecases/juger_une_traversee.dart';
 import '../data/base_de_donnees.dart';
 import '../data/horloge_systeme.dart';
@@ -62,6 +67,14 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
   sl.registerFactory<InscrireUnPasseur>(() => InscrireUnPasseur(sl(), sl()));
   sl.registerFactory<InscriptionCubit>(
     () => InscriptionCubit(inscrireUnPasseur: sl()),
+  );
+
+  // Feature routes : data, puis domain, puis presentation.
+  sl.registerLazySingleton<RoutesRepository>(() => RoutesRepositoryDrift(sl()));
+  sl.registerFactory<OuvrirUneRoute>(() => OuvrirUneRoute(sl(), sl()));
+  sl.registerFactory<ListerLesRoutes>(() => ListerLesRoutes(sl()));
+  sl.registerFactory<RoutesCubit>(
+    () => RoutesCubit(ouvrirUneRoute: sl(), listerLesRoutes: sl()),
   );
 
   // Feature traversees : domain seulement (pas de données pour la story 3).

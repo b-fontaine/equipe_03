@@ -64,4 +64,66 @@ void main() {
 
     await expectLater(insertion, throwsA(isA<SqliteException>()));
   });
+
+  test(
+    'la table routes a les colonnes attendues, en ASCII snake_case',
+    () async {
+      final colonnes = await base
+          .customSelect('PRAGMA table_info(routes)')
+          .get();
+
+      expect(colonnes.map((c) => c.read<String>('name')), [
+        'id',
+        'nature_du_peril',
+        'peril',
+        'usure',
+        'renom_promis',
+      ]);
+    },
+  );
+
+  test(
+    'la base refuse une route avec péril nul, usure ou renom négatif',
+    () async {
+      await expectLater(
+        base
+            .into(base.routes)
+            .insert(
+              RoutesCompanion.insert(
+                natureDuPeril: 'bete',
+                peril: 0,
+                usure: 1,
+                renomPromis: 2,
+              ),
+            ),
+        throwsA(isA<SqliteException>()),
+      );
+      await expectLater(
+        base
+            .into(base.routes)
+            .insert(
+              RoutesCompanion.insert(
+                natureDuPeril: 'faction',
+                peril: 10,
+                usure: -1,
+                renomPromis: 2,
+              ),
+            ),
+        throwsA(isA<SqliteException>()),
+      );
+      await expectLater(
+        base
+            .into(base.routes)
+            .insert(
+              RoutesCompanion.insert(
+                natureDuPeril: 'inconnu',
+                peril: 10,
+                usure: 1,
+                renomPromis: 2,
+              ),
+            ),
+        throwsA(isA<SqliteException>()),
+      );
+    },
+  );
 }
