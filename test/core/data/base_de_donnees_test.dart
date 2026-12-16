@@ -126,4 +126,27 @@ void main() {
       );
     },
   );
+
+  test(
+    'la table traversees a les colonnes attendues, en ASCII snake_case',
+    () async {
+      final colonnes = await base
+          .customSelect('PRAGMA table_info(traversees)')
+          .get();
+
+      expect(colonnes.map((c) => c.read<String>('name')), [
+        'id',
+        'passeur_id',
+        'nature_du_peril',
+        'peril',
+        'eclat',
+        'total',
+        'passage',
+        'souffle_apres',
+        'renom_gagne',
+        'rang_avant',
+        'rang_apres',
+      ]);
+    },
+  );
 }

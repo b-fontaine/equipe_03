@@ -8,6 +8,7 @@ import 'package:projet_fil_rouge/features/passeurs/domain/entities/passeur.dart'
 import 'package:projet_fil_rouge/features/passeurs/domain/usecases/accorder_un_repos.dart';
 import 'package:projet_fil_rouge/features/routes/domain/entities/nature_du_peril.dart';
 import 'package:projet_fil_rouge/features/routes/domain/entities/route_ouverte.dart';
+import 'package:projet_fil_rouge/features/traversees/data/traversees_repository_drift.dart';
 import 'package:projet_fil_rouge/features/traversees/domain/usecases/juger_la_traversee_au_registre.dart';
 import 'package:projet_fil_rouge/features/traversees/domain/usecases/juger_une_traversee.dart';
 
@@ -21,7 +22,11 @@ void main() {
     base = BaseDeDonnees(NativeDatabase.memory());
     passeurs = PasseursRepositoryDrift(base);
     final greffier = UtilisateurCourantSimule(role: Role.greffier);
-    juger = JugerLaTraverseeAuRegistre(passeurs, JugerUneTraversee(greffier));
+    juger = JugerLaTraverseeAuRegistre(
+      passeurs,
+      JugerUneTraversee(greffier),
+      TraverseesRepositoryDrift(base),
+    );
     accorderUnRepos = AccorderUnRepos(passeurs, greffier);
   });
   tearDown(() => base.close());

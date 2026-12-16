@@ -5,6 +5,7 @@ import 'package:projet_fil_rouge/features/jets/domain/repositories/jets_reposito
 import 'package:projet_fil_rouge/features/jets/domain/services/source_de_hasard.dart';
 import 'package:projet_fil_rouge/features/passeurs/domain/repositories/passeurs_repository.dart';
 import 'package:projet_fil_rouge/features/routes/domain/repositories/routes_repository.dart';
+import 'package:projet_fil_rouge/features/traversees/domain/repositories/traversees_repository.dart';
 
 /// Source de hasard qui renvoie toujours la même valeur.
 class FausseSourceDeHasard implements SourceDeHasard {
@@ -34,3 +35,6 @@ class MockPasseursRepository extends Mock implements PasseursRepository {}
 
 /// Repository de routes simulé avec mocktail pour les tests unitaires.
 class MockRoutesRepository extends Mock implements RoutesRepository {}
+
+/// Repository de l'historique des traversées simulé avec mocktail.
+class MockTraverseesRepository extends Mock implements TraverseesRepository {}
