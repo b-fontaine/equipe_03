@@ -13,3 +13,7 @@ Ce fichier garde la mémoire du projet : où l'on en est, ce que l'on a décidé
 
 Une entrée par décision ou par apprentissage : date, ce qui a été décidé ou appris, pourquoi.
 
+
+4/12 : La dernière fois nous avons reglé nos problème github
+4/12 : Nous avons fait la mise à jour / personnalisation du fichier projet.md
+4/12 : Nous avons commencé une première user story (N°1 en local sur le pc de tanguy)
