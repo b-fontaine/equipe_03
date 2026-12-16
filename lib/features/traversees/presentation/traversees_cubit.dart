@@ -1,12 +1,15 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/presentation/lexique.dart';
+import '../../passeurs/domain/regles/rangs.dart';
 import '../../passeurs/domain/usecases/accorder_un_repos.dart';
 import '../../passeurs/domain/usecases/lister_les_passeurs.dart';
 import '../../routes/domain/entities/route_ouverte.dart';
 import '../../routes/domain/usecases/lister_les_routes.dart';
 import '../domain/usecases/juger_la_traversee_au_registre.dart';
 import 'traversees_state.dart';
+
+typedef _RetourAction = ({String message, String? progression});
 
 class TraverseesCubit extends Cubit<TraverseesState> {
   TraverseesCubit({
@@ -37,16 +40,28 @@ class TraverseesCubit extends Cubit<TraverseesState> {
       eclat: eclat,
     );
     final jugement = resultat.jugement;
-    return '${libellePassage(jugement.passage)} · Total ${jugement.total} · '
-        'Souffle restant ${resultat.souffle}';
+    final promotion = resultat.rang > resultat.rangAvant
+        ? ' · Rang ${resultat.rangAvant} → ${resultat.rang}'
+              ' (seuil ${seuilsDeRenom[resultat.rang - 1]})'
+        : '';
+    return (
+      message:
+          '${libellePassage(jugement.passage)} · Total ${jugement.total} · '
+          'Souffle restant ${resultat.souffle}',
+      progression:
+          'Renom +${resultat.renomGagne} · Cumul ${resultat.renom}$promotion',
+    );
   });
 
   Future<void> accorderUnRepos(int idPasseur) => _executer(() async {
     final souffle = await _accorderUnRepos(idPasseur);
-    return 'Repos accordé · Souffle rétabli à $souffle';
+    return (
+      message: 'Repos accordé · Souffle rétabli à $souffle',
+      progression: null,
+    );
   });
 
-  Future<void> _executer(Future<String> Function() action) async {
+  Future<void> _executer(Future<_RetourAction> Function() action) async {
     final actuel = state;
     if (actuel is! TraverseesPret || actuel.enCours) return;
     emit(
@@ -57,22 +72,32 @@ class TraverseesCubit extends Cubit<TraverseesState> {
       ),
     );
 
-    String message;
+    _RetourAction retour;
     try {
-      message = await action();
+      retour = await action();
     } on Exception catch (erreur) {
-      message = erreur.toString();
+      retour = (message: erreur.toString(), progression: null);
     }
-    if (!isClosed) await _actualiser(message: message);
+    if (!isClosed) {
+      await _actualiser(
+        message: retour.message,
+        progression: retour.progression,
+      );
+    }
   }
 
-  Future<void> _actualiser({String? message}) async {
+  Future<void> _actualiser({String? message, String? progression}) async {
     try {
       final passeurs = await _listerLesPasseurs();
       final routes = await _listerLesRoutes();
       if (!isClosed) {
         emit(
-          TraverseesPret(passeurs: passeurs, routes: routes, message: message),
+          TraverseesPret(
+            passeurs: passeurs,
+            routes: routes,
+            message: message,
+            progression: progression,
+          ),
         );
       }
     } on Exception {
