@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../core/domain/roles/role.dart';
 import '../../../core/presentation/lexique.dart';
 import '../../../core/presentation/role_cubit.dart';
+import '../../../core/presentation/registre.dart';
 import '../../../core/presentation/selecteur_de_role.dart';
 import '../../routes/domain/entities/route_ouverte.dart';
 import 'traversees_cubit.dart';
@@ -16,30 +17,40 @@ class TraverseesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Traversées'),
+        title: const Row(
+          children: [
+            Icon(Icons.nightlight_outlined),
+            SizedBox(width: 10),
+            Flexible(
+              child: Text('Traversées', overflow: TextOverflow.ellipsis),
+            ),
+          ],
+        ),
         actions: const [
           Padding(padding: .symmetric(horizontal: 8), child: SelecteurDeRole()),
         ],
       ),
-      body: BlocBuilder<TraverseesCubit, TraverseesState>(
-        builder: (context, state) => switch (state) {
-          TraverseesChargement() => const Center(
-            child: CircularProgressIndicator(),
-          ),
-          TraverseesErreur(:final message) => Center(
-            child: Column(
-              mainAxisSize: .min,
-              children: [
-                Text(message),
-                TextButton(
-                  onPressed: context.read<TraverseesCubit>().charger,
-                  child: const Text('Réessayer'),
-                ),
-              ],
+      body: Feuillet(
+        child: BlocBuilder<TraverseesCubit, TraverseesState>(
+          builder: (context, state) => switch (state) {
+            TraverseesChargement() => const Center(
+              child: CircularProgressIndicator(),
             ),
-          ),
-          TraverseesPret() => _Formulaire(state),
-        },
+            TraverseesErreur(:final message) => Center(
+              child: Column(
+                mainAxisSize: .min,
+                children: [
+                  Text(message),
+                  TextButton(
+                    onPressed: context.read<TraverseesCubit>().charger,
+                    child: const Text('Réessayer'),
+                  ),
+                ],
+              ),
+            ),
+            TraverseesPret() => _Formulaire(state),
+          },
+        ),
       ),
     );
   }
@@ -131,6 +142,7 @@ class _FormulaireState extends State<_Formulaire> {
             enabled: peutAgir,
             keyboardType: TextInputType.number,
             decoration: InputDecoration(
+              prefixIcon: const Icon(Icons.nightlight_outlined),
               labelText: 'Éclat de la lune',
               helperText: 'Entier de 1 à 20',
               errorText: _eclat.isNotEmpty && eclat == null

@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'core/di/injection.dart';
+import 'core/presentation/registre.dart';
 import 'core/presentation/role_cubit.dart';
 import 'features/jets/presentation/jets_cubit.dart';
 import 'features/jets/presentation/jets_page.dart';
@@ -18,8 +19,8 @@ class App extends StatelessWidget {
         BlocProvider(create: (_) => sl<JetsCubit>()..charger()),
       ],
       child: MaterialApp(
-        title: 'Projet fil rouge',
-        theme: ThemeData(colorScheme: .fromSeed(seedColor: Colors.indigo)),
+        title: 'L’Octroi de Cendrelune',
+        theme: themeRegistre(),
         // Libellés internes de Material (boutons, infobulles, dates) en français.
         locale: const Locale('fr', 'FR'),
         supportedLocales: const [Locale('fr', 'FR')],

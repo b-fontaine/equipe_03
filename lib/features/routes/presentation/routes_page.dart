@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/presentation/lexique.dart';
+import '../../../core/presentation/registre.dart';
 import '../../../core/presentation/selecteur_de_role.dart';
 import '../domain/entities/nature_du_peril.dart';
 import 'routes_cubit.dart';
@@ -15,27 +16,40 @@ class RoutesPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Routes du comptoir'),
+        title: const Row(
+          children: [
+            Icon(Icons.map_outlined),
+            SizedBox(width: 10),
+            Flexible(
+              child: Text(
+                'Routes du comptoir',
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+          ],
+        ),
         actions: const [
           Padding(padding: .symmetric(horizontal: 8), child: SelecteurDeRole()),
         ],
       ),
-      body: BlocConsumer<RoutesCubit, RoutesState>(
-        listenWhen: (avant, apres) =>
-            apres is RoutesPret && apres.alerte != null,
-        listener: (context, state) {
-          if (state case RoutesPret(alerte: final message?)) {
-            ScaffoldMessenger.of(context)
-                .showSnackBar(SnackBar(content: Text(message)));
-          }
-        },
-        builder: (context, state) => switch (state) {
-          RoutesChargement() => const Center(
-            child: CircularProgressIndicator(),
-          ),
-          RoutesErreur(:final message) => Center(child: Text(message)),
-          RoutesPret() => _Contenu(state),
-        },
+      body: Feuillet(
+        child: BlocConsumer<RoutesCubit, RoutesState>(
+          listenWhen: (avant, apres) =>
+              apres is RoutesPret && apres.alerte != null,
+          listener: (context, state) {
+            if (state case RoutesPret(alerte: final message?)) {
+              ScaffoldMessenger.of(context)
+                  .showSnackBar(SnackBar(content: Text(message)));
+            }
+          },
+          builder: (context, state) => switch (state) {
+            RoutesChargement() => const Center(
+              child: CircularProgressIndicator(),
+            ),
+            RoutesErreur(:final message) => Center(child: Text(message)),
+            RoutesPret() => _Contenu(state),
+          },
+        ),
       ),
     );
   }
@@ -153,6 +167,7 @@ class _ContenuState extends State<_Contenu> {
                     children: [
                       for (final route in routes)
                         ListTile(
+                          leading: const Icon(Icons.alt_route),
                           title: Text(
                             '${libelleNatureDuPeril(route.nature)} · Péril ${route.peril}',
                           ),
