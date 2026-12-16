@@ -1,21 +1,20 @@
-// Cas d'usage protégé : le greffier modifie toute fiche, le passeur seulement la sienne, sans en changer le nom.
+// Cas d'usage protégé : seul le greffier corrige une fiche. Le passeur lit le registre mais ne le modifie pas.
 import '../../../../core/domain/roles/require_role.dart';
 import '../../../../core/domain/roles/role.dart';
 import '../../../../core/domain/roles/utilisateur_courant.dart';
 import '../entities/passeur.dart';
-import '../regles/droit_de_modifier.dart';
 import '../repositories/passeurs_repository.dart';
 
 class ModifierUnPasseur {
   ModifierUnPasseur(this._repository, this._utilisateur);
 
-  static const garde = RequireRole({Role.greffier, Role.passeur});
+  static const garde = RequireRole({Role.greffier});
 
   final PasseursRepository _repository;
   final UtilisateurCourant _utilisateur;
 
   /// Remplace la fiche par les valeurs de [passeur].
-  /// Lève [AccesRefuse] si le rôle ne peut pas modifier cette fiche, [PasseurIntrouvable] si elle n'existe pas.
+  /// Lève [AccesRefuse] si le rôle n'est pas greffier, [PasseurIntrouvable] si la fiche n'existe pas.
   Future<void> call(Passeur passeur) async {
     garde.verifier(_utilisateur);
     final id = passeur.id;
@@ -27,14 +26,6 @@ class ModifierUnPasseur {
     final fiche = await _repository.lireParId(id);
     if (fiche == null) {
       throw const PasseurIntrouvable();
-    }
-    // La propriété se vérifie sur la fiche enregistrée et sur la version demandée :
-    // un passeur ne peut donc pas changer le nom de sa fiche.
-    final autorise =
-        peutModifierLaFiche(utilisateur: _utilisateur, passeur: fiche) &&
-        peutModifierLaFiche(utilisateur: _utilisateur, passeur: passeur);
-    if (!autorise) {
-      throw AccesRefuse(_utilisateur.role, {Role.greffier});
     }
     await _repository.modifier(passeur);
   }
