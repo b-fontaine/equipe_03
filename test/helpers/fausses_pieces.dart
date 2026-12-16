@@ -3,6 +3,7 @@ import 'package:mocktail/mocktail.dart';
 import 'package:projet_fil_rouge/core/domain/services/horloge.dart';
 import 'package:projet_fil_rouge/features/jets/domain/repositories/jets_repository.dart';
 import 'package:projet_fil_rouge/features/jets/domain/services/source_de_hasard.dart';
+import 'package:projet_fil_rouge/features/routes/domain/repositories/routes_repository.dart';
 
 /// Source de hasard qui renvoie toujours la même valeur.
 class FausseSourceDeHasard implements SourceDeHasard {
@@ -26,3 +27,6 @@ class FausseHorloge implements Horloge {
 
 /// Repository simulé avec mocktail : on lui dicte ses réponses dans chaque test.
 class MockJetsRepository extends Mock implements JetsRepository {}
+
+/// Repository de routes simulé avec mocktail pour les tests unitaires.
+class MockRoutesRepository extends Mock implements RoutesRepository {}

@@ -9,6 +9,11 @@ import '../../features/jets/domain/usecases/lancer_un_de.dart';
 import '../../features/jets/domain/usecases/lire_historique.dart';
 import '../../features/jets/domain/usecases/vider_historique.dart';
 import '../../features/jets/presentation/jets_cubit.dart';
+import '../../features/routes/data/routes_repository_drift.dart';
+import '../../features/routes/domain/repositories/routes_repository.dart';
+import '../../features/routes/domain/usecases/lister_les_routes.dart';
+import '../../features/routes/domain/usecases/ouvrir_une_route.dart';
+import '../../features/routes/presentation/routes_cubit.dart';
 import '../data/base_de_donnees.dart';
 import '../data/horloge_systeme.dart';
 import '../domain/roles/utilisateur_courant.dart';
@@ -48,5 +53,13 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
       lireHistorique: sl(),
       viderHistorique: sl(),
     ),
+  );
+
+  // Feature routes : data, puis domain, puis presentation.
+  sl.registerLazySingleton<RoutesRepository>(() => RoutesRepositoryDrift(sl()));
+  sl.registerFactory<OuvrirUneRoute>(() => OuvrirUneRoute(sl(), sl()));
+  sl.registerFactory<ListerLesRoutes>(() => ListerLesRoutes(sl()));
+  sl.registerFactory<RoutesCubit>(
+    () => RoutesCubit(ouvrirUneRoute: sl(), listerLesRoutes: sl()),
   );
 }
