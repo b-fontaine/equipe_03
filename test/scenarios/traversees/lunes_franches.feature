@@ -1,7 +1,6 @@
 # language: fr
 # Story 4 : l'éclat de lune est un entier de 1 à 20. Une pleine lune (20) fait toujours passer
 # la traversée, une lune noire (1) la fait toujours rompre, quel que soit le total (règle 2).
-# Valeurs PROVISOIRES (bonus 5, péril) : à confirmer dans docs/monde.md. Données fictives uniquement.
 Fonctionnalité: Les lunes franches décident de l'issue d'une traversée
 
   Contexte:

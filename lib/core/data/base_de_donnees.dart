@@ -18,7 +18,7 @@ class BaseDeDonnees extends _$BaseDeDonnees {
 
   /// À augmenter de 1 à chaque changement du schéma (voir docs/ARCHITECTURE.md, section 7).
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -50,6 +50,22 @@ class BaseDeDonnees extends _$BaseDeDonnees {
       from4To5: (m, schema) async {
         // L'historique des traversées apparaît en version 5 ; les passeurs et leur renom restent en place.
         await m.createTable(schema.traversees);
+      },
+      from5To6: (m, schema) async {
+        await transaction(() async {
+          await m.addColumn(schema.passeurs, schema.passeurs.proprietaire);
+          // Reconstruire les deux CHECK sur la nature sans perdre les lignes v5.
+          await m.alterTable(TableMigration(schema.routes));
+          await m.alterTable(
+            TableMigration(
+              schema.traversees,
+              newColumns: [
+                schema.traversees.routeId,
+                schema.traversees.soufflePerdu,
+              ],
+            ),
+          );
+        });
       },
     ),
     beforeOpen: (details) async {

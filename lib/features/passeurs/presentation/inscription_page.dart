@@ -15,11 +15,13 @@ class InscriptionPage extends StatefulWidget {
 }
 
 class _InscriptionPageState extends State<InscriptionPage> {
+  final _proprietaire = TextEditingController();
   final _nom = TextEditingController();
   final _voie = TextEditingController();
 
   @override
   void dispose() {
+    _proprietaire.dispose();
     _nom.dispose();
     _voie.dispose();
     super.dispose();
@@ -66,12 +68,25 @@ class _InscriptionPageState extends State<InscriptionPage> {
                 decoration: const InputDecoration(
                   prefixIcon: Icon(Icons.explore_outlined),
                   labelText: 'Voie',
+                  helperText: 'Veneur, Pisteur, Lanternier ou Héraut',
+                  helperMaxLines: 2,
                 ),
               ),
               const SizedBox(height: 16),
+              TextField(
+                controller: _proprietaire,
+                decoration: const InputDecoration(
+                  labelText: 'Propriétaire (facultatif)',
+                  helperText: 'Profil fictif du passeur : pseudo-demo-1',
+                ),
+              ),
+              const SizedBox(height: 12),
               FilledButton(
-                onPressed: () =>
-                    cubit.inscrire(nom: _nom.text, nomVoie: _voie.text),
+                onPressed: () => cubit.inscrire(
+                  nom: _nom.text,
+                  nomVoie: _voie.text,
+                  proprietaire: _proprietaire.text,
+                ),
                 child: const Text('Inscrire'),
               ),
               const SizedBox(height: 16),

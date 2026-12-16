@@ -3,7 +3,6 @@ import '../../../../core/domain/roles/role.dart';
 import '../../../../core/domain/roles/utilisateur_courant.dart';
 import '../regles/voies.dart';
 import '../repositories/passeurs_repository.dart';
-import 'inscrire_un_passeur.dart';
 
 class PasseurNonEpuise implements Exception {
   const PasseurNonEpuise();
@@ -24,8 +23,7 @@ class AccorderUnRepos {
     garde.verifier(_utilisateur);
     return _repository.modifierProgression<int>(idPasseur, (passeur) {
       if (!passeur.estEpuise) throw const PasseurNonEpuise();
-      final voie = trouverVoie(passeur.voie);
-      if (voie == null) throw VoieInconnue(passeur.voie);
+      final voie = voieEnregistree(passeur.voie);
 
       final souffle = voie.souffleMaximum(passeur.rang);
       return (

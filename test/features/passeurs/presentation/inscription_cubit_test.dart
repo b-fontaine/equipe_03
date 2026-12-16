@@ -15,8 +15,8 @@ void main() {
   const passeurEnregistre = Passeur(
     id: 1,
     nom: 'Ondine',
-    voie: 'Brume',
-    souffle: 12,
+    voie: 'veneur',
+    souffle: 30,
   );
   late MockPasseursRepository repository;
 
@@ -38,14 +38,14 @@ void main() {
   blocTest<InscriptionCubit, InscriptionState>(
     'le greffier inscrit : l’état affiche le passeur enregistré',
     build: () => construire(Role.greffier),
-    act: (cubit) => cubit.inscrire(nom: 'Ondine', nomVoie: 'Brume'),
+    act: (cubit) => cubit.inscrire(nom: 'Ondine', nomVoie: 'veneur'),
     expect: () => [const InscriptionReussie(passeurEnregistre)],
   );
 
   blocTest<InscriptionCubit, InscriptionState>(
     'le passeur est refusé : une explication s’affiche, rien n’est enregistré',
     build: () => construire(Role.passeur),
-    act: (cubit) => cubit.inscrire(nom: 'Ondine', nomVoie: 'Brume'),
+    act: (cubit) => cubit.inscrire(nom: 'Ondine', nomVoie: 'veneur'),
     expect: () => [
       isA<InscriptionRefusee>().having(
         (s) => s.message,
@@ -76,7 +76,7 @@ void main() {
         when(() => repository.inscrire(any()))
             .thenThrow(Exception('base indisponible')),
     build: () => construire(Role.greffier),
-    act: (cubit) => cubit.inscrire(nom: 'Ondine', nomVoie: 'Brume'),
+    act: (cubit) => cubit.inscrire(nom: 'Ondine', nomVoie: 'veneur'),
     expect: () => [isA<InscriptionErreur>()],
   );
 }

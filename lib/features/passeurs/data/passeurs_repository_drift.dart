@@ -17,6 +17,7 @@ class PasseursRepositoryDrift implements PasseursRepository {
         .insertReturning(
           PasseursCompanion.insert(
             nom: passeur.nom,
+            proprietaire: Value(passeur.proprietaire),
             voie: passeur.voie,
             souffle: passeur.souffle,
             rang: Value(passeur.rang),
@@ -61,14 +62,24 @@ class PasseursRepositoryDrift implements PasseursRepository {
   }
 
   @override
+  Future<void> renommer(int id, String nom) async {
+    final nombre = await (_base.update(
+      _base.passeurs,
+    )..where((p) => p.id.equals(id))).write(PasseursCompanion(nom: Value(nom)));
+    if (nombre == 0) throw const PasseurIntrouvable();
+  }
+
+  @override
   Future<void> supprimer(int id) =>
       (_base.delete(_base.passeurs)..where((t) => t.id.equals(id))).go();
 
   @override
   Future<T> modifierProgression<T>(
     int id,
-    ({int souffle, int renom, int rang, T resultat}) Function(Passeur) calculer,
-  ) => _base.transaction(() async {
+    ({int souffle, int renom, int rang, T resultat}) Function(Passeur)
+    calculer, {
+    Future<void> Function(T)? enregistrer,
+  }) => _base.transaction(() async {
     final lecture = _base.select(_base.passeurs)
       ..where((ligne) => ligne.id.equals(id));
     final ligne = await lecture.getSingleOrNull();
@@ -86,11 +97,13 @@ class PasseursRepositoryDrift implements PasseursRepository {
         ),
       );
     }
+    if (enregistrer != null) await enregistrer(resultat);
     return resultat;
   });
 
   Passeur _versEntite(PasseurLigne ligne) => Passeur(
     id: ligne.id,
+    proprietaire: ligne.proprietaire,
     nom: ligne.nom,
     voie: ligne.voie,
     souffle: ligne.souffle,

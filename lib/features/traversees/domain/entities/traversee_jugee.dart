@@ -7,6 +7,8 @@ import 'route_de_traversee.dart';
 class TraverseeJugee extends Equatable {
   const TraverseeJugee({
     required this.passeurId,
+    this.routeId,
+    this.soufflePerdu,
     required this.route,
     required this.eclat,
     required this.jugement,
@@ -18,6 +20,8 @@ class TraverseeJugee extends Equatable {
 
   /// Identifiant du passeur qui a traversé.
   final int passeurId;
+  final int? routeId;
+  final int? soufflePerdu;
 
   /// Route traversée : nature du péril et péril.
   final RouteDeTraversee route;
@@ -46,6 +50,8 @@ class TraverseeJugee extends Equatable {
   @override
   List<Object?> get props => [
     passeurId,
+    routeId,
+    soufflePerdu,
     route,
     eclat,
     jugement,

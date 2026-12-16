@@ -28,4 +28,5 @@ class Passeurs extends Table {
   IntColumn get renom => integer()
       .withDefault(const Constant(0))
       .check(renom.isBiggerOrEqualValue(0))();
+  TextColumn get proprietaire => text().nullable()();
 }

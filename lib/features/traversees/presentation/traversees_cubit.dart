@@ -1,6 +1,10 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/presentation/lexique.dart';
+import '../../passeurs/domain/usecases/consulter_la_fiche.dart';
+import '../../passeurs/domain/usecases/lister_les_passeurs_epuises.dart';
+import '../../passeurs/domain/usecases/lister_les_passeurs_qui_changent_de_rang.dart';
+import '../../passeurs/domain/usecases/renommer_un_passeur.dart';
 import '../../passeurs/domain/regles/rangs.dart';
 import '../../passeurs/domain/usecases/accorder_un_repos.dart';
 import '../../passeurs/domain/usecases/lister_les_passeurs.dart';
@@ -15,10 +19,28 @@ class TraverseesCubit extends Cubit<TraverseesState> {
   TraverseesCubit({
     required this._listerLesPasseurs,
     required this._listerLesRoutes,
+    required this.fiche,
+    required this.epuises,
+    required this.projections,
+    required this._renommer,
     required this._juger,
     required this._accorderUnRepos,
   }) : super(const TraverseesChargement());
 
+  final ConsulterLaFiche fiche;
+  final ListerLesPasseursEpuises epuises;
+  final ListerLesPasseursQuiChangentDeRang projections;
+  final RenommerUnPasseur _renommer;
+  bool peutRenommer(int id) {
+    final actuel = state;
+    return actuel is TraverseesPret &&
+        actuel.passeurs.any((p) => p.id == id && _renommer.autorise(p));
+  }
+
+  Future<void> renommer(int id, String nom) => _executer(() async {
+    await _renommer(id, nom);
+    return (message: 'Nom mis à jour.', progression: null);
+  });
   final ListerLesPasseurs _listerLesPasseurs;
   final ListerLesRoutes _listerLesRoutes;
   final JugerLaTraverseeAuRegistre _juger;

@@ -38,13 +38,13 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.textContaining('Péril 17 · Usure 4').last);
     await tester.pumpAndSettle();
-    await tester.enterText(find.byKey(const Key('eclat_traversee')), '11');
+    await tester.enterText(find.byKey(const Key('eclat_traversee')), '10');
     await tester.pumpAndSettle();
 
     final boutonJuger = find.widgetWithText(FilledButton, 'Juger la traversée');
     await tester.tap(boutonJuger);
     await tester.pumpAndSettle();
-    expect(find.text('Passage tenu · Total 17 · Souffle restant 0'), findsOne);
+    expect(find.text('Passage rompu · Total 16 · Souffle restant 0'), findsOne);
     expect(find.text('Souffle 0 · Épuisé'), findsOne);
     expect(tester.widget<FilledButton>(boutonJuger).onPressed, isNull);
 

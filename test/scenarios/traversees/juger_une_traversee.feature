@@ -1,7 +1,6 @@
 # language: fr
 # Story 3 : juger une traversée avec son total et son passage (règle 3 de l'énoncé).
-# Sans usure, sans renom, sans changement de rang. Valeurs PROVISOIRES : la formule du total
-# est à confirmer dans docs/monde.md quand l'équipe l'aura fixée. Données fictives uniquement.
+# Règle isolée : le total tient compte de la voie, du péril et du rang.
 Fonctionnalité: Juger une traversée au total de la lune
 
   Contexte:

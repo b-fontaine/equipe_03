@@ -31,11 +31,11 @@ void main() {
         UtilisateurCourantSimule(role: Role.greffier),
       );
 
-      final passeur = await inscrire(nom: 'Ondine', nomVoie: 'Brume');
+      final passeur = await inscrire(nom: 'Ondine', nomVoie: 'veneur');
 
       expect(passeur.nom, 'Ondine');
-      expect(passeur.voie, 'Brume');
-      expect(passeur.souffle, 12);
+      expect(passeur.voie, 'veneur');
+      expect(passeur.souffle, 30);
       expect(passeur.rang, 1);
       verify(() => repository.inscrire(passeur)).called(1);
     },
@@ -48,7 +48,7 @@ void main() {
     );
 
     await expectLater(
-      inscrire(nom: 'Ondine', nomVoie: 'Brume'),
+      inscrire(nom: 'Ondine', nomVoie: 'veneur'),
       throwsA(isA<AccesRefuse>()),
     );
     verifyNever(() => repository.inscrire(any()));
