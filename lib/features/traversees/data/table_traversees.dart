@@ -2,6 +2,7 @@
 // ignore_for_file: recursive_getters
 import 'package:drift/drift.dart';
 
+import '../../routes/data/table_routes.dart';
 import '../../passeurs/data/table_passeurs.dart';
 
 /// Une ligne de la table `traversees` (nom distinct de l'entité `TraverseeJugee` du domaine).
@@ -17,8 +18,9 @@ class Traversees extends Table {
       integer().references(Passeurs, #id, onDelete: KeyAction.cascade)();
 
   /// Code de la nature du péril (`bete` ou `faction`), colonne `nature_du_peril`.
-  TextColumn get natureDuPeril =>
-      text().check(natureDuPeril.isIn(['bete', 'faction']))();
+  TextColumn get natureDuPeril => text().check(
+    natureDuPeril.isIn(['bete', 'terrain', 'mirage', 'faction']),
+  )();
 
   /// Péril de la route, colonne `peril`, au moins 1.
   IntColumn get peril => integer().check(peril.isBiggerOrEqualValue(1))();
@@ -49,4 +51,8 @@ class Traversees extends Table {
   /// Rang après la traversée, colonne `rang_apres`, au moins 1.
   IntColumn get rangApres =>
       integer().check(rangApres.isBiggerOrEqualValue(1))();
+  // Les anciennes traversées ne permettent pas de reconstituer ces deux valeurs.
+  IntColumn get routeId => integer().nullable().references(Routes, #id)();
+  IntColumn get soufflePerdu =>
+      integer().nullable().check(soufflePerdu.isBiggerOrEqualValue(0))();
 }

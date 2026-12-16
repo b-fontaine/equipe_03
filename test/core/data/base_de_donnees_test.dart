@@ -146,6 +146,8 @@ void main() {
         'renom_gagne',
         'rang_avant',
         'rang_apres',
+        'route_id',
+        'souffle_perdu',
       ]);
     },
   );

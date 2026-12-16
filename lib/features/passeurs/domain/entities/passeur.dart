@@ -4,6 +4,7 @@ import 'package:equatable/equatable.dart';
 class Passeur extends Equatable {
   const Passeur({
     this.id,
+    this.proprietaire,
     required this.nom,
     required this.voie,
     required this.souffle,
@@ -13,6 +14,7 @@ class Passeur extends Equatable {
 
   /// Identifiant attribué par la base ; nul tant que le passeur n'est pas enregistré.
   final int? id;
+  final String? proprietaire;
 
   /// Pseudonyme fictif du passeur.
   final String nom;
@@ -32,5 +34,13 @@ class Passeur extends Equatable {
   final int renom;
 
   @override
-  List<Object?> get props => [id, nom, voie, souffle, rang, renom];
+  List<Object?> get props => [
+    id,
+    proprietaire,
+    nom,
+    voie,
+    souffle,
+    rang,
+    renom,
+  ];
 }

@@ -1,6 +1,8 @@
 // Annuaire get_it : seul endroit où l'on enregistre les pièces de l'application.
 import 'package:get_it/get_it.dart';
 
+import '../../features/passeurs/domain/usecases/renommer_un_passeur.dart';
+
 import '../../features/jets/data/jets_repository_drift.dart';
 import '../../features/jets/data/source_de_hasard_aleatoire.dart';
 import '../../features/jets/domain/repositories/jets_repository.dart';
@@ -85,6 +87,7 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
   );
   sl.registerFactory<ConsulterLaFiche>(() => ConsulterLaFiche(sl(), sl()));
   sl.registerFactory<AccorderUnRepos>(() => AccorderUnRepos(sl(), sl()));
+  sl.registerFactory<RenommerUnPasseur>(() => RenommerUnPasseur(sl(), sl()));
   sl.registerFactory<ModifierUnPasseur>(() => ModifierUnPasseur(sl(), sl()));
   sl.registerFactory<SupprimerUnPasseur>(() => SupprimerUnPasseur(sl(), sl()));
   sl.registerFactory<InscriptionCubit>(
@@ -110,6 +113,10 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
   sl.registerFactory<TraverseesCubit>(
     () => TraverseesCubit(
       listerLesPasseurs: sl(),
+      fiche: sl(),
+      epuises: sl(),
+      projections: sl(),
+      renommer: sl(),
       listerLesRoutes: sl(),
       juger: sl(),
       accorderUnRepos: sl(),

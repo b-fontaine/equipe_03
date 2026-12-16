@@ -41,7 +41,7 @@ void main() {
   });
   tearDown(() => base.close());
 
-  test('le souffle baisse de l’usure et la traversée rejoint l’historique du passeur', () async {
+  test('le souffle reste intact en réussite et la traversée rejoint l’historique du passeur', () async {
     final ondine = await passeurs.inscrire(
       const Passeur(nom: 'Ondine', voie: 'Veneur', souffle: 12, rang: 1),
     );
@@ -52,7 +52,7 @@ void main() {
       eclat: 11,
     );
 
-    expect(resultat.souffle, 9);
+    expect(resultat.souffle, 12);
     expect(
       resultat.jugement,
       const Jugement(total: 17, passage: Passage.tenue),
@@ -63,7 +63,8 @@ void main() {
         route: const RouteDeTraversee(nature: NatureDuPeril.bete, peril: 17),
         eclat: 11,
         jugement: const Jugement(total: 17, passage: Passage.tenue),
-        souffleApres: 9,
+        souffleApres: 12,
+        soufflePerdu: 0,
         renomGagne: 1,
         rangAvant: 1,
         rangApres: 1,

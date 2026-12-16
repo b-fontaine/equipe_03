@@ -7,6 +7,7 @@ import '../../../core/presentation/role_cubit.dart';
 import '../../../core/presentation/registre.dart';
 import '../../../core/presentation/selecteur_de_role.dart';
 import '../../routes/domain/entities/route_ouverte.dart';
+import 'suivi_du_registre.dart';
 import 'traversees_cubit.dart';
 import 'traversees_state.dart';
 
@@ -68,7 +69,12 @@ class _Formulaire extends StatefulWidget {
 class _FormulaireState extends State<_Formulaire> {
   int? _idPasseur;
   RouteOuverte? _route;
-  String _eclat = '';
+  final _lecture = TextEditingController();
+  @override
+  void dispose() {
+    _lecture.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +84,7 @@ class _FormulaireState extends State<_Formulaire> {
     final passeur = state.passeurs.where((p) => p.id == _idPasseur).firstOrNull;
     final idPasseur = passeur?.id;
     final route = state.routes.contains(_route) ? _route : null;
-    final eclat = switch (int.tryParse(_eclat.trim())) {
+    final eclat = switch (int.tryParse(_lecture.text.trim(), radix: 10)) {
       final valeur? when valeur >= 1 && valeur <= 20 => valeur,
       _ => null,
     };
@@ -102,7 +108,10 @@ class _FormulaireState extends State<_Formulaire> {
               for (final p in state.passeurs)
                 DropdownMenuItem(
                   value: p.id,
-                  child: Text('${p.nom} · ${p.voie}', overflow: .ellipsis),
+                  child: Text(
+                    '${p.nom} · ${libelleVoie(p.voie)}',
+                    overflow: .ellipsis,
+                  ),
                 ),
             ],
           ),
@@ -141,17 +150,18 @@ class _FormulaireState extends State<_Formulaire> {
             ),
           TextField(
             key: const Key('eclat_traversee'),
+            controller: _lecture,
             enabled: peutAgir,
             keyboardType: TextInputType.number,
             decoration: InputDecoration(
               prefixIcon: const Icon(Icons.nightlight_outlined),
               labelText: 'Éclat de la lune',
               helperText: 'Entier de 1 à 20',
-              errorText: _eclat.isNotEmpty && eclat == null
+              errorText: _lecture.text.isNotEmpty && eclat == null
                   ? 'Saisissez un entier de 1 à 20.'
                   : null,
             ),
-            onChanged: (valeur) => setState(() => _eclat = valeur),
+            onChanged: (_) => setState(() {}),
           ),
           const SizedBox(height: 12),
           Wrap(
@@ -191,6 +201,13 @@ class _FormulaireState extends State<_Formulaire> {
           ),
         if (state.progression case final progression?)
           Semantics(liveRegion: true, child: Text(progression)),
+        if (!state.enCours && (greffier || idPasseur != null))
+          SuiviDuRegistre(
+            key: ValueKey((state, idPasseur, route, greffier)),
+            id: idPasseur,
+            route: route,
+            greffier: greffier,
+          ),
       ],
     );
   }

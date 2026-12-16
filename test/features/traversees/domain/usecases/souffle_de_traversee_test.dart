@@ -65,7 +65,7 @@ void main() {
     );
   });
 
-  test('enregistre l’usure après une traversée tenue', () async {
+  test('préserve le souffle après une traversée tenue', () async {
     final id = await inscrireAvecSouffle(9);
     final resultat = await jugerAuRegistre(
       idPasseur: id,
@@ -74,8 +74,8 @@ void main() {
     );
 
     expect(resultat.jugement.passage, Passage.tenue);
-    expect(resultat.souffle, 5);
-    expect((await passeurs.lister()).single.souffle, 5);
+    expect(resultat.souffle, 9);
+    expect((await passeurs.lister()).single.souffle, 9);
   });
 
   test('applique le plancher à zéro après une traversée rompue', () async {
@@ -105,10 +105,10 @@ void main() {
       route: route,
       eclat: 11,
     );
-    expect(resultat.souffle, 8);
+    expect(resultat.souffle, 12);
   });
 
-  test('la pleine cendrelune applique l’usure et exige du souffle', () async {
+  test('la pleine cendrelune évite l’usure et exige du souffle', () async {
     final id = await inscrireAvecSouffle(4);
     const routePerilleuse = RouteOuverte(
       nature: NatureDuPeril.bete,
@@ -123,9 +123,10 @@ void main() {
     );
 
     expect(resultat.jugement.passage, Passage.tenuePleineLune);
-    expect(resultat.souffle, 0);
+    expect(resultat.souffle, 4);
+    final epuise = await inscrireAvecSouffle(0);
     await expectLater(
-      jugerAuRegistre(idPasseur: id, route: routePerilleuse, eclat: 20),
+      jugerAuRegistre(idPasseur: epuise, route: routePerilleuse, eclat: 20),
       throwsA(isA<PasseurEpuise>()),
     );
   });
@@ -154,8 +155,8 @@ void main() {
     final id = await inscrireAvecSouffle(9);
 
     await Future.wait([
-      jugerAuRegistre(idPasseur: id, route: route, eclat: 11),
-      jugerAuRegistre(idPasseur: id, route: route, eclat: 11),
+      jugerAuRegistre(idPasseur: id, route: route, eclat: 10),
+      jugerAuRegistre(idPasseur: id, route: route, eclat: 10),
     ]);
 
     expect((await passeurs.lister()).single.souffle, 1);

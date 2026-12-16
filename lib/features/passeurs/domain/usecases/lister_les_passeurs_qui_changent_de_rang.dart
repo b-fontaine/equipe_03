@@ -1,5 +1,4 @@
 // Cas d'usage protégé : le greffier voit les passeurs dont le rang changerait sur la route ouverte.
-import 'dart:math';
 
 import '../../../../core/domain/roles/require_role.dart';
 import '../../../../core/domain/roles/role.dart';
@@ -29,9 +28,9 @@ class ListerLesPasseursQuiChangentDeRang {
     final projections = <ProjectionDeRang>[];
     for (final passeur in passeurs.where((p) => !p.estEpuise)) {
       // Même règle que le registre : le rang ne recule jamais.
-      final rangProjete = max(
+      final rangProjete = rangApresGain(
         passeur.rang,
-        rangPourRenom(passeur.renom + gainDeRenom),
+        passeur.renom + gainDeRenom,
       );
       if (rangProjete > passeur.rang) {
         projections.add(

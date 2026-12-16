@@ -11,6 +11,7 @@ class EclatHorsBornes implements Exception {
   const EclatHorsBornes(this.eclat);
 
   final int eclat;
+  String get code => 'eclat_invalide';
 
   @override
   String toString() => 'Éclat de lune hors de 1 à 20 : $eclat.';

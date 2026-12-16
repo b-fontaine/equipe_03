@@ -25,23 +25,71 @@ Ces stories ne se choisissent pas : elles font partie du socle commun. L'équipe
 
 Les libellés affichés du monde (noms des rangs, lieux, textes) se rangent dans un seul fichier, `lib/core/presentation/lexique.dart`. Le domaine ne connaît que les codes.
 
-### À choisir pour commencer
+### US1 à US7 — La Coutume des Marches
 
-> L'équipe en retient 3 à 5 pour les premières séances, ajuste le texte et décide. Les sous-règles du clou non retenues ici restent à livrer plus tard : le clou niveau 1 est obligatoire. Les stories écartées restent ici, barrées, avec la raison dans « Décisions de l'équipe ».
+Référence de validation — [thème A du cours, règles et sept exemples](https://github.com/b-fontaine/master-1-iti-dev/blob/9705db559e8fc165cade025716a6d319b56f6f91/cours/projets/themes.md#L197-L227).
+Les exemples sont rejoués dans `test/features/traversees/domain/usecases/coutume_test.dart`.
 
-1. En tant que greffier, je veux inscrire un passeur d'une voie donnée, avec le souffle du rang 1 de cette voie, afin que son registre existe dès son arrivée au comptoir.
-2. En tant que greffier, je veux ouvrir une route (nature du péril, péril, usure, renom promis), afin que les traversées puissent être jugées contre une route connue.
-3. En tant que greffier, je veux saisir l'éclat de la lune pour un passeur et une route et obtenir le total et le passage tenu ou rompu, afin que chaque traversée soit jugée de la même façon (règle 3).
-4. En tant que greffier, je veux que l'éclat soit un entier de 1 à 20, qu'un éclat de 20 (pleine cendrelune) donne toujours un passage tenu (`tenue_pleine_lune`) et un éclat de 1 (lune noire) toujours un passage rompu (`rompue_lune_noire`), quel que soit le total, afin que les lunes franches décident de l'issue (règle 2).
-5. En tant que greffier, je veux qu'un passeur épuisé (souffle à 0) ne puisse pas être jugé et que l'usure du souffle soit appliquée avec un plancher à 0, afin que les soldes ne soient plus contestées (règles 1 et 4). Je veux aussi pouvoir accorder un repos à un passeur épuisé.
-6. En tant que greffier, je veux que le renom soit cumulé et que le rang change aux seuils prévus, afin que l'on puisse expliquer pourquoi un passeur est à tel rang (règles 5 et 6).
-7. En tant que passeur, je veux consulter ma fiche avec l'historique de mes traversées, afin de suivre mon souffle et mon rang. En tant que greffier, je veux voir quels passeurs sont épuisés et lesquels vont changer de rang.
+#### US1 — Inscrire un passeur
 
-## Première user story conseillée
+En tant que greffier, je veux inscrire un passeur à son premier rang pour disposer d’une fiche prête à jouer.
 
-Story 3 de la liste « À choisir pour commencer », limitée au total et au passage (règle 3 de l'énoncé) : sans usure, sans renom, sans changement de rang. Elle sert de première story en séance 3, en TDD et en BDD.
+- Saisir un nom non vide et une voie reconnue. Le renom démarre à zéro et le souffle au maximum du rang 1.
+- Le propriétaire est un identifiant fictif distinct du nom. Sans propriétaire, seul le greffier peut renommer la fiche.
+- Les aptitudes dépendent de la nature du péril.
 
-Critères d'acceptation :
+| Voie | Bête | Terrain | Mirage | Faction | Souffle initial | Gain par rang |
+|---|---:|---:|---:|---:|---:|---:|
+| veneur | 5 | 1 | 0 | 0 | 30 | 10 |
+| pisteur | 1 | 5 | 0 | 0 | 22 | 8 |
+| lanternier | 0 | 1 | 5 | 1 | 16 | 6 |
+| heraut | 1 | 0 | 1 | 5 | 24 | 8 |
+
+#### US2 — Ouvrir une route
+
+En tant que greffier, je veux définir une route pour que tous les jugements utilisent les mêmes caractéristiques.
+
+- Choisir une des quatre natures du tableau. Renseigner un péril entier au moins égal à 1, une usure et un renom promis entiers positifs ou nuls.
+- Une saisie refusée ne crée aucune route. Une route enregistrée est disponible pour le jugement.
+
+#### US3 — Juger une traversée
+
+En tant que greffier, je veux sélectionner un passeur et une route puis saisir l’éclat observé pour expliquer le résultat.
+
+- Après contrôle du rôle, refuser d’abord l’épuisement, puis un éclat invalide. Un refus ne modifie ni la fiche ni l’historique.
+- Additionner l’éclat, le rang avant le jugement et l’aptitude de la voie face au péril. Hors lunes franches, l’égalité avec le péril suffit pour réussir.
+- Enregistrer la progression et la traversée dans la même transaction. Une erreur annule les deux écritures.
+
+#### US4 — Appliquer les lunes franches
+
+En tant que greffier, je veux que les deux valeurs extrêmes priment sur la comparaison au péril.
+
+- L’éclat est un entier de 1 à 20, saisi sans tirage interne. À 1, le passage est rompu par lune noire. À 20, il est tenu en pleine cendrelune. Conserver le total dans les deux cas.
+
+#### US5 — Gérer le souffle et le repos
+
+En tant que greffier, je veux appliquer la perte réelle et accorder un repos aux passeurs épuisés.
+
+- Aucun coût en réussite. Une rupture ordinaire coûte l’usure, une lune noire le double. La perte ne dépasse jamais le souffle disponible.
+- À zéro, refuser tout nouveau jugement. Seul le greffier peut accorder un repos à un passeur épuisé. Rétablir son maximum au rang actuel, sans changer le rang ni le renom.
+
+#### US6 — Expliquer la progression
+
+En tant que greffier, je veux retrouver le gain et les seuils franchis après chaque traversée.
+
+- Ajouter le renom promis en réussite ordinaire, ses trois demis en pleine lune et son quart en échec, y compris si le souffle tombe à zéro. Arrondir les fractions à l’entier inférieur.
+- Les rangs 1 à 5 commencent à 0, 100, 300, 600 et 1 000. Franchir tous les seuils atteints sans rétrograder. Continuer à cumuler au rang 5.
+- Ajouter le gain de souffle de la voie par rang franchi au maximum et au souffle courant. En cas d’épuisement après usure, seul le maximum augmente.
+
+#### US7 — Relire une fiche et anticiper les promotions
+
+En tant que passeur, je veux consulter ma fiche et comprendre mes traversées. En tant que greffier, je veux repérer les épuisés et les promotions possibles.
+
+- Afficher le souffle courant et maximum, le rang, le renom et la distance au prochain seuil. Conserver la route, l’éclat, le total, l’issue, la perte réelle, le gain et les deux rangs dans l’historique.
+- Le propriétaire peut renommer sa fiche sans changer la progression. Deux homonymes ne partagent aucun droit du seul fait de leur nom.
+- Pour le greffier, afficher les épuisés et les promotions possibles en cas de réussite ordinaire sur la route choisie. Exclure les épuisés de la projection. Une simulation n’écrit rien.
+
+### Exemples de contrôle du total (US3)
 
 - Un veneur de rang 1, une route de nature `bete` de péril 17, un éclat de 11 : total 17 ≥ 17, passage tenu (`tenue`).
 - Même passeur, même route, éclat 10 : total 16 < 17, passage rompu (`rompue`).

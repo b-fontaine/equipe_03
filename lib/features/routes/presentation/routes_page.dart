@@ -80,9 +80,9 @@ class _ContenuState extends State<_Contenu> {
 
   void _soumettre() {
     final cubit = context.read<RoutesCubit>();
-    final peril = int.tryParse(_peril.text.trim());
-    final usure = int.tryParse(_usure.text.trim());
-    final renomPromis = int.tryParse(_renomPromis.text.trim());
+    final peril = int.tryParse(_peril.text.trim(), radix: 10);
+    final usure = int.tryParse(_usure.text.trim(), radix: 10);
+    final renomPromis = int.tryParse(_renomPromis.text.trim(), radix: 10);
     if (peril == null || usure == null || renomPromis == null) {
       cubit.signalerSaisieInvalide(
         'Veuillez saisir des nombres entiers pour le péril, l’usure et le renom promis.',
@@ -105,19 +105,36 @@ class _ContenuState extends State<_Contenu> {
       child: Column(
         crossAxisAlignment: .start,
         children: [
-          SegmentedButton<NatureDuPeril>(
-            key: const Key('nature_du_peril'),
-            segments: [
-              for (final nature in NatureDuPeril.values)
-                ButtonSegment(
-                  value: nature,
-                  label: Text(libelleNatureDuPeril(nature)),
-                ),
-            ],
-            selected: {_nature},
-            onSelectionChanged: (choix) =>
-                setState(() => _nature = choix.single),
-          ),
+          if (MediaQuery.sizeOf(context).width < 600)
+            DropdownButton<NatureDuPeril>(
+              key: const Key('nature_du_peril'),
+              isExpanded: true,
+              value: _nature,
+              items: [
+                for (final n in NatureDuPeril.values)
+                  DropdownMenuItem(
+                    value: n,
+                    child: Text(libelleNatureDuPeril(n)),
+                  ),
+              ],
+              onChanged: (n) {
+                if (n != null) setState(() => _nature = n);
+              },
+            )
+          else
+            SegmentedButton<NatureDuPeril>(
+              key: const Key('nature_du_peril'),
+              segments: [
+                for (final nature in NatureDuPeril.values)
+                  ButtonSegment(
+                    value: nature,
+                    label: Text(libelleNatureDuPeril(nature)),
+                  ),
+              ],
+              selected: {_nature},
+              onSelectionChanged: (choix) =>
+                  setState(() => _nature = choix.single),
+            ),
           const SizedBox(height: 12),
           Row(
             children: [

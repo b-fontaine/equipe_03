@@ -6,15 +6,7 @@ import '../entities/passeur.dart';
 import '../regles/voies.dart';
 import '../repositories/passeurs_repository.dart';
 
-/// Erreur levée quand la voie demandée n'existe pas dans le comptoir.
-class VoieInconnue implements Exception {
-  const VoieInconnue(this.nomVoie);
-
-  final String nomVoie;
-
-  @override
-  String toString() => 'Voie inconnue : « $nomVoie ».';
-}
+export '../regles/voies.dart' show VoieInconnue;
 
 class InscrireUnPasseur {
   InscrireUnPasseur(this._repository, this._utilisateur);
@@ -26,14 +18,28 @@ class InscrireUnPasseur {
 
   /// Inscrit [nom] sur la voie [nomVoie] au souffle du rang 1 de cette voie.
   /// Lève [AccesRefuse] si le rôle n'est pas greffier, [VoieInconnue] si la voie n'existe pas.
-  Future<Passeur> call({required String nom, required String nomVoie}) async {
+  Future<Passeur> call({
+    required String nom,
+    required String nomVoie,
+    String? proprietaire,
+  }) async {
     garde.verifier(_utilisateur);
+    if (nom.trim().isEmpty) {
+      throw const FormatException('Le nom du passeur est obligatoire.');
+    }
     final voie = trouverVoie(nomVoie);
     if (voie == null) {
       throw VoieInconnue(nomVoie);
     }
     return _repository.inscrire(
-      Passeur(nom: nom, voie: voie.nom, souffle: voie.souffleRangUn),
+      Passeur(
+        nom: nom.trim(),
+        proprietaire: proprietaire == null || proprietaire.trim().isEmpty
+            ? null
+            : proprietaire.trim(),
+        voie: voie.nom,
+        souffle: voie.souffleRangUn,
+      ),
     );
   }
 }

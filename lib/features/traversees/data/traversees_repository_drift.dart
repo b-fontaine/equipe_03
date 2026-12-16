@@ -21,6 +21,8 @@ class TraverseesRepositoryDrift implements TraverseesRepository {
         .insert(
           TraverseesCompanion.insert(
             passeurId: traversee.passeurId,
+            routeId: Value(traversee.routeId),
+            soufflePerdu: Value(traversee.soufflePerdu),
             natureDuPeril: traversee.route.nature.name,
             peril: traversee.route.peril,
             eclat: traversee.eclat,
@@ -45,6 +47,8 @@ class TraverseesRepositoryDrift implements TraverseesRepository {
 
   TraverseeJugee _versEntite(TraverseeLigne ligne) => TraverseeJugee(
     passeurId: ligne.passeurId,
+    routeId: ligne.routeId,
+    soufflePerdu: ligne.soufflePerdu,
     route: RouteDeTraversee(
       nature: NatureDuPeril.values.byName(ligne.natureDuPeril),
       peril: ligne.peril,

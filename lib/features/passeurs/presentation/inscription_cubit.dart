@@ -11,10 +11,20 @@ class InscriptionCubit extends Cubit<InscriptionState> {
 
   final InscrireUnPasseur _inscrireUnPasseur;
 
-  Future<void> inscrire({required String nom, required String nomVoie}) async {
+  Future<void> inscrire({
+    required String nom,
+    required String nomVoie,
+    String? proprietaire,
+  }) async {
     try {
-      final passeur = await _inscrireUnPasseur(nom: nom, nomVoie: nomVoie);
+      final passeur = await _inscrireUnPasseur(
+        nom: nom,
+        nomVoie: nomVoie,
+        proprietaire: proprietaire,
+      );
       emit(InscriptionReussie(passeur));
+    } on FormatException catch (e) {
+      emit(InscriptionRefusee(e.message));
     } on AccesRefuse catch (refus) {
       emit(InscriptionRefusee(refus.toString()));
     } on VoieInconnue catch (inconnue) {

@@ -44,7 +44,7 @@ class JugerUneTraversee {
 
 class PasseurEpuise implements Exception {
   const PasseurEpuise();
-
+  String get code => 'passeur_epuise';
   @override
   String toString() => 'Ce passeur est épuisé. Accordez-lui un repos.';
 }

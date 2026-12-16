@@ -12,8 +12,9 @@ class Routes extends Table {
   IntColumn get id => integer().autoIncrement()();
 
   /// Code de la nature du péril (`bete` ou `faction`), colonne `nature_du_peril`.
-  TextColumn get natureDuPeril =>
-      text().check(natureDuPeril.isIn(['bete', 'faction']))();
+  TextColumn get natureDuPeril => text().check(
+    natureDuPeril.isIn(['bete', 'terrain', 'mirage', 'faction']),
+  )();
 
   /// Péril de la route, colonne `peril`, au moins 1.
   IntColumn get peril => integer().check(peril.isBiggerOrEqualValue(1))();

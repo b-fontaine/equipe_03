@@ -21,13 +21,17 @@ abstract interface class PasseursRepository {
   /// Remplace les valeurs de la fiche du passeur, désigné par son identifiant.
   Future<void> modifier(Passeur passeur);
 
+  Future<void> renommer(int id, String nom);
+
   /// Retire le passeur [id] du registre.
   Future<void> supprimer(int id);
 
   /// Lit et enregistre la progression dans la même transaction. Une erreur de
-  /// [calculer] laisse le passeur tel quel.
+  /// [calculer] ou [enregistrer] laisse le passeur tel quel.
   Future<T> modifierProgression<T>(
     int id,
-    ({int souffle, int renom, int rang, T resultat}) Function(Passeur) calculer,
-  );
+    ({int souffle, int renom, int rang, T resultat}) Function(Passeur)
+    calculer, {
+    Future<void> Function(T)? enregistrer,
+  });
 }
