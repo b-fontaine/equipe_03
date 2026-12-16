@@ -12,8 +12,11 @@ import '../../features/jets/presentation/jets_cubit.dart';
 import '../../features/passeurs/data/passeurs_repository_drift.dart';
 import '../../features/passeurs/domain/repositories/passeurs_repository.dart';
 import '../../features/passeurs/domain/usecases/accorder_un_repos.dart';
+import '../../features/passeurs/domain/usecases/consulter_la_fiche.dart';
 import '../../features/passeurs/domain/usecases/inscrire_un_passeur.dart';
 import '../../features/passeurs/domain/usecases/lister_les_passeurs.dart';
+import '../../features/passeurs/domain/usecases/lister_les_passeurs_epuises.dart';
+import '../../features/passeurs/domain/usecases/lister_les_passeurs_qui_changent_de_rang.dart';
 import '../../features/passeurs/domain/usecases/modifier_un_passeur.dart';
 import '../../features/passeurs/domain/usecases/supprimer_un_passeur.dart';
 import '../../features/passeurs/presentation/inscription_cubit.dart';
@@ -22,6 +25,8 @@ import '../../features/routes/domain/repositories/routes_repository.dart';
 import '../../features/routes/domain/usecases/lister_les_routes.dart';
 import '../../features/routes/domain/usecases/ouvrir_une_route.dart';
 import '../../features/routes/presentation/routes_cubit.dart';
+import '../../features/traversees/data/traversees_repository_drift.dart';
+import '../../features/traversees/domain/repositories/traversees_repository.dart';
 import '../../features/traversees/domain/usecases/juger_la_traversee_au_registre.dart';
 import '../../features/traversees/domain/usecases/juger_une_traversee.dart';
 import '../../features/traversees/presentation/traversees_cubit.dart';
@@ -72,6 +77,13 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
   );
   sl.registerFactory<InscrireUnPasseur>(() => InscrireUnPasseur(sl(), sl()));
   sl.registerFactory<ListerLesPasseurs>(() => ListerLesPasseurs(sl()));
+  sl.registerFactory<ListerLesPasseursEpuises>(
+    () => ListerLesPasseursEpuises(sl(), sl()),
+  );
+  sl.registerFactory<ListerLesPasseursQuiChangentDeRang>(
+    () => ListerLesPasseursQuiChangentDeRang(sl(), sl()),
+  );
+  sl.registerFactory<ConsulterLaFiche>(() => ConsulterLaFiche(sl(), sl()));
   sl.registerFactory<AccorderUnRepos>(() => AccorderUnRepos(sl(), sl()));
   sl.registerFactory<ModifierUnPasseur>(() => ModifierUnPasseur(sl(), sl()));
   sl.registerFactory<SupprimerUnPasseur>(() => SupprimerUnPasseur(sl(), sl()));
@@ -87,10 +99,13 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
     () => RoutesCubit(ouvrirUneRoute: sl(), listerLesRoutes: sl()),
   );
 
-  // Feature traversees : jugement et mise à jour du souffle au registre.
+  // Feature traversees : historique, jugement et progression du passeur au registre.
+  sl.registerLazySingleton<TraverseesRepository>(
+    () => TraverseesRepositoryDrift(sl()),
+  );
   sl.registerFactory<JugerUneTraversee>(() => JugerUneTraversee(sl()));
   sl.registerFactory<JugerLaTraverseeAuRegistre>(
-    () => JugerLaTraverseeAuRegistre(sl(), sl()),
+    () => JugerLaTraverseeAuRegistre(sl(), sl(), sl()),
   );
   sl.registerFactory<TraverseesCubit>(
     () => TraverseesCubit(
