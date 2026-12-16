@@ -2,6 +2,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:projet_fil_rouge/core/di/injection.dart';
 import 'package:projet_fil_rouge/core/domain/roles/require_role.dart';
+import 'package:projet_fil_rouge/features/traversees/domain/regles/eclat_de_lune.dart';
 import 'package:projet_fil_rouge/features/traversees/domain/usecases/juger_une_traversee.dart';
 
 import '../helpers/traversee_en_cours.dart';
@@ -19,7 +20,7 @@ Future<void> jeJugeLaTraverseeAvecUnEclatDe(
   }
   etat.jugement = null;
   etat.refus = null;
-  // Seul le refus d'accès est attendu ici : toute autre erreur doit faire échouer le test.
+  // Seuls le refus d'accès et l'éclat hors bornes sont attendus ici : toute autre erreur doit faire échouer le test.
   try {
     etat.jugement = sl<JugerUneTraversee>()(
       passeur: passeur,
@@ -27,6 +28,8 @@ Future<void> jeJugeLaTraverseeAvecUnEclatDe(
       eclat: param1.toInt(),
     );
   } on AccesRefuse catch (refus) {
+    etat.refus = refus;
+  } on EclatHorsBornes catch (refus) {
     etat.refus = refus;
   }
 }
