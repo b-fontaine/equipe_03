@@ -12,6 +12,9 @@ import '../../features/jets/presentation/jets_cubit.dart';
 import '../../features/passeurs/data/passeurs_repository_drift.dart';
 import '../../features/passeurs/domain/repositories/passeurs_repository.dart';
 import '../../features/passeurs/domain/usecases/inscrire_un_passeur.dart';
+import '../../features/passeurs/domain/usecases/lire_registre.dart';
+import '../../features/passeurs/domain/usecases/modifier_un_passeur.dart';
+import '../../features/passeurs/domain/usecases/supprimer_un_passeur.dart';
 import '../../features/passeurs/presentation/inscription_cubit.dart';
 import '../../features/routes/data/routes_repository_drift.dart';
 import '../../features/routes/domain/repositories/routes_repository.dart';
@@ -65,6 +68,9 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
     () => PasseursRepositoryDrift(sl()),
   );
   sl.registerFactory<InscrireUnPasseur>(() => InscrireUnPasseur(sl(), sl()));
+  sl.registerFactory<LireRegistre>(() => LireRegistre(sl(), sl()));
+  sl.registerFactory<ModifierUnPasseur>(() => ModifierUnPasseur(sl(), sl()));
+  sl.registerFactory<SupprimerUnPasseur>(() => SupprimerUnPasseur(sl(), sl()));
   sl.registerFactory<InscriptionCubit>(
     () => InscriptionCubit(inscrireUnPasseur: sl()),
   );

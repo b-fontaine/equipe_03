@@ -45,4 +45,61 @@ void main() {
 
     expect(premier.id, isNot(second.id));
   });
+
+  test(
+    'lire tous renvoie chaque passeur inscrit, dans l’ordre d’inscription',
+    () async {
+      await repository.inscrire(
+        const Passeur(nom: 'Ondine', voie: 'Brume', souffle: 12),
+      );
+      await repository.inscrire(
+        const Passeur(nom: 'Ysolde', voie: 'Brume', souffle: 12),
+      );
+
+      final registre = await repository.lireTous();
+
+      expect(registre.map((p) => p.nom), ['Ondine', 'Ysolde']);
+    },
+  );
+
+  test('lire par identifiant renvoie null si la fiche n’existe pas', () async {
+    expect(await repository.lireParId(42), isNull);
+  });
+
+  test('modifier remplace les valeurs de la fiche', () async {
+    final inscrit = await repository.inscrire(
+      const Passeur(nom: 'Ondine', voie: 'Brume', souffle: 12),
+    );
+
+    await repository.modifier(
+      Passeur(
+        id: inscrit.id,
+        nom: 'Ondine',
+        voie: 'Brume',
+        souffle: 9,
+        rang: 2,
+      ),
+    );
+
+    expect(
+      await repository.lireParId(inscrit.id!),
+      Passeur(
+        id: inscrit.id,
+        nom: 'Ondine',
+        voie: 'Brume',
+        souffle: 9,
+        rang: 2,
+      ),
+    );
+  });
+
+  test('supprimer retire la fiche du registre', () async {
+    final inscrit = await repository.inscrire(
+      const Passeur(nom: 'Ondine', voie: 'Brume', souffle: 12),
+    );
+
+    await repository.supprimer(inscrit.id!);
+
+    expect(await repository.lireTous(), isEmpty);
+  });
 }
