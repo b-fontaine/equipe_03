@@ -1,4 +1,4 @@
-// Test du cas d'usage ModifierUnPasseur : le greffier modifie tout, le passeur sa seule fiche, sans changer son nom.
+// Test du cas d'usage ModifierUnPasseur : seul le greffier corrige une fiche ; le passeur ne la modifie jamais.
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:projet_fil_rouge/core/domain/roles/require_role.dart';
@@ -12,7 +12,12 @@ import '../../../../helpers/fausses_pieces.dart';
 
 void main() {
   const ondine = Passeur(id: 1, nom: 'ondine', voie: 'Brume', souffle: 12);
-  const ondineUsee = Passeur(id: 1, nom: 'ondine', voie: 'Brume', souffle: 9);
+  const ondineCorrigee = Passeur(
+    id: 1,
+    nom: 'ondine',
+    voie: 'Brume',
+    souffle: 9,
+  );
   late MockPasseursRepository repository;
 
   setUpAll(() => registerFallbackValue(ondine));
@@ -23,26 +28,25 @@ void main() {
     when(() => repository.modifier(any())).thenAnswer((_) async {});
   });
 
-  test('le greffier modifie n’importe quelle fiche', () async {
+  test('le greffier corrige n’importe quelle fiche', () async {
     final modifier = ModifierUnPasseur(
       repository,
       UtilisateurCourantSimule(role: Role.greffier),
     );
 
-    await modifier(ondineUsee);
+    await modifier(ondineCorrigee);
 
-    verify(() => repository.modifier(ondineUsee)).called(1);
+    verify(() => repository.modifier(ondineCorrigee)).called(1);
   });
 
-  test('le passeur modifie sa propre fiche', () async {
+  test('le passeur ne modifie pas sa propre fiche, rien n’est écrit', () async {
     final modifier = ModifierUnPasseur(
       repository,
       UtilisateurCourantSimule(identifiant: 'ondine', role: Role.passeur),
     );
 
-    await modifier(ondineUsee);
-
-    verify(() => repository.modifier(ondineUsee)).called(1);
+    await expectLater(modifier(ondineCorrigee), throwsA(isA<AccesRefuse>()));
+    verifyNever(() => repository.modifier(any()));
   });
 
   test(
@@ -53,25 +57,12 @@ void main() {
         UtilisateurCourantSimule(identifiant: 'ysolde', role: Role.passeur),
       );
 
-      await expectLater(modifier(ondineUsee), throwsA(isA<AccesRefuse>()));
+      await expectLater(modifier(ondineCorrigee), throwsA(isA<AccesRefuse>()));
       verifyNever(() => repository.modifier(any()));
     },
   );
 
-  test('le passeur ne peut pas changer le nom de sa fiche', () async {
-    final modifier = ModifierUnPasseur(
-      repository,
-      UtilisateurCourantSimule(identifiant: 'ondine', role: Role.passeur),
-    );
-
-    await expectLater(
-      modifier(const Passeur(id: 1, nom: 'ysolde', voie: 'Brume', souffle: 12)),
-      throwsA(isA<AccesRefuse>()),
-    );
-    verifyNever(() => repository.modifier(any()));
-  });
-
-  test('modifier une fiche inconnue lève PasseurIntrouvable', () async {
+  test('corriger une fiche inconnue lève PasseurIntrouvable', () async {
     when(() => repository.lireParId(99)).thenAnswer((_) async => null);
     final modifier = ModifierUnPasseur(
       repository,
