@@ -54,4 +54,51 @@ void main() {
     expect(find.text('Souffle 12'), findsOne);
     expect(tester.widget<FilledButton>(boutonJuger).onPressed, isNotNull);
   });
+
+  testWidgets('le jugement affiche le gain et le seuil du nouveau rang', (
+    tester,
+  ) async {
+    await ouvrirApplication(tester);
+    await sl<PasseursRepository>().inscrire(
+      const Passeur(
+        nom: 'Écho-des-Brumes',
+        voie: 'Brume',
+        souffle: 12,
+        renom: 99,
+      ),
+    );
+    await sl<RoutesRepository>().ouvrir(
+      const RouteOuverte(
+        nature: NatureDuPeril.bete,
+        peril: 17,
+        usure: 0,
+        renomPromis: 1,
+      ),
+    );
+
+    await tester.tap(find.text('Greffier'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Traversées'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('passeur_traversee')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Écho-des-Brumes · Brume').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Rang 1 · Renom 99'), findsOne);
+
+    await tester.tap(find.byKey(const Key('route_traversee')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Péril 17 · Usure 0').last);
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byKey(const Key('eclat_traversee')), '11');
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.widgetWithText(FilledButton, 'Juger la traversée'));
+    await tester.pumpAndSettle();
+    expect(find.text('Rang 2 · Renom 100'), findsOne);
+    expect(
+      find.text('Renom +1 · Cumul 100 · Rang 1 → 2 (seuil 100)'),
+      findsOne,
+    );
+  });
 }

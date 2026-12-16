@@ -24,10 +24,10 @@ abstract interface class PasseursRepository {
   /// Retire le passeur [id] du registre.
   Future<void> supprimer(int id);
 
-  /// Lit et modifie le souffle dans la même transaction. Une erreur de
+  /// Lit et enregistre la progression dans la même transaction. Une erreur de
   /// [calculer] laisse le passeur tel quel.
-  Future<T> modifierSouffle<T>(
+  Future<T> modifierProgression<T>(
     int id,
-    ({int souffle, T resultat}) Function(Passeur) calculer,
+    ({int souffle, int renom, int rang, T resultat}) Function(Passeur) calculer,
   );
 }

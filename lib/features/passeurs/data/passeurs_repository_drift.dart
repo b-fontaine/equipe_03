@@ -20,6 +20,7 @@ class PasseursRepositoryDrift implements PasseursRepository {
             voie: passeur.voie,
             souffle: passeur.souffle,
             rang: Value(passeur.rang),
+            renom: Value(passeur.renom),
           ),
         );
     return _versEntite(ligne);
@@ -64,24 +65,28 @@ class PasseursRepositoryDrift implements PasseursRepository {
       (_base.delete(_base.passeurs)..where((t) => t.id.equals(id))).go();
 
   @override
-  Future<T> modifierSouffle<T>(
+  Future<T> modifierProgression<T>(
     int id,
-    ({int souffle, T resultat}) Function(Passeur) calculer,
+    ({int souffle, int renom, int rang, T resultat}) Function(Passeur) calculer,
   ) => _base.transaction(() async {
     final lecture = _base.select(_base.passeurs)
       ..where((ligne) => ligne.id.equals(id));
     final ligne = await lecture.getSingleOrNull();
     if (ligne == null) throw const PasseurIntrouvable();
 
-    final changement = calculer(_versEntite(ligne));
-    if (changement.souffle != ligne.souffle) {
+    final (:souffle, :renom, :rang, :resultat) = calculer(_versEntite(ligne));
+    if ((souffle, renom, rang) != (ligne.souffle, ligne.renom, ligne.rang)) {
       final ecriture = _base.update(_base.passeurs)
         ..where((passeur) => passeur.id.equals(id));
       await ecriture.write(
-        PasseursCompanion(souffle: Value(changement.souffle)),
+        PasseursCompanion(
+          souffle: Value(souffle),
+          renom: Value(renom),
+          rang: Value(rang),
+        ),
       );
     }
-    return changement.resultat;
+    return resultat;
   });
 
   Passeur _versEntite(PasseurLigne ligne) => Passeur(
@@ -90,5 +95,6 @@ class PasseursRepositoryDrift implements PasseursRepository {
     voie: ligne.voie,
     souffle: ligne.souffle,
     rang: ligne.rang,
+    renom: ligne.renom,
   );
 }

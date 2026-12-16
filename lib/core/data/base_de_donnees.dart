@@ -17,7 +17,7 @@ class BaseDeDonnees extends _$BaseDeDonnees {
 
   /// À augmenter de 1 à chaque changement du schéma (voir docs/ARCHITECTURE.md, section 7).
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -30,6 +30,21 @@ class BaseDeDonnees extends _$BaseDeDonnees {
       from2To3: (m, schema) async {
         // La table des routes apparaît en version 3 ; jets et passeurs restent en place.
         await m.createTable(schema.routes);
+      },
+      from3To4: (m, schema) async {
+        await m.addColumn(schema.passeurs, schema.passeurs.renom);
+        // Le barème de la v4 initialise le renom au seuil du rang existant.
+        await customStatement('''
+          UPDATE passeurs
+          SET renom = CASE
+            WHEN rang >= 5 THEN 1000
+            WHEN rang = 4 THEN 600
+            WHEN rang = 3 THEN 300
+            WHEN rang = 2 THEN 100
+            ELSE 0
+          END
+          WHERE rang > 1
+        ''');
       },
     ),
     beforeOpen: (details) async {

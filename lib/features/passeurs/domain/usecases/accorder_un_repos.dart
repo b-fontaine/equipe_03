@@ -22,13 +22,18 @@ class AccorderUnRepos {
 
   Future<int> call(int idPasseur) async {
     garde.verifier(_utilisateur);
-    return _repository.modifierSouffle<int>(idPasseur, (passeur) {
+    return _repository.modifierProgression<int>(idPasseur, (passeur) {
       if (!passeur.estEpuise) throw const PasseurNonEpuise();
       final voie = trouverVoie(passeur.voie);
       if (voie == null) throw VoieInconnue(passeur.voie);
 
-      final souffle = voie.souffleRangUn;
-      return (souffle: souffle, resultat: souffle);
+      final souffle = voie.souffleMaximum(passeur.rang);
+      return (
+        souffle: souffle,
+        renom: passeur.renom,
+        rang: passeur.rang,
+        resultat: souffle,
+      );
     });
   }
 }

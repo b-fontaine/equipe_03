@@ -106,12 +106,14 @@ class _FormulaireState extends State<_Formulaire> {
                 ),
             ],
           ),
-        if (passeur != null)
+        if (passeur != null) ...[
           Text(
             passeur.estEpuise
                 ? 'Souffle 0 · Épuisé'
                 : 'Souffle ${passeur.souffle}',
           ),
+          Text('Rang ${passeur.rang} · Renom ${passeur.renom}'),
+        ],
         if (greffier) ...[
           const SizedBox(height: 12),
           if (state.routes.isEmpty)
@@ -187,6 +189,8 @@ class _FormulaireState extends State<_Formulaire> {
             padding: const .only(top: 12),
             child: Semantics(liveRegion: true, child: Text(message)),
           ),
+        if (state.progression case final progression?)
+          Semantics(liveRegion: true, child: Text(progression)),
       ],
     );
   }

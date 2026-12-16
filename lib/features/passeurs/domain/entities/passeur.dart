@@ -8,6 +8,7 @@ class Passeur extends Equatable {
     required this.voie,
     required this.souffle,
     this.rang = 1,
+    this.renom = 0,
   });
 
   /// Identifiant attribué par la base ; nul tant que le passeur n'est pas enregistré.
@@ -27,6 +28,9 @@ class Passeur extends Equatable {
   /// Rang du passeur sur sa voie.
   final int rang;
 
+  /// Renom cumulé au registre, y compris au rang maximum.
+  final int renom;
+
   @override
-  List<Object?> get props => [id, nom, voie, souffle, rang];
+  List<Object?> get props => [id, nom, voie, souffle, rang, renom];
 }

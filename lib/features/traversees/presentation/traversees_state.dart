@@ -29,6 +29,7 @@ class TraverseesPret extends TraverseesState {
     required List<RouteOuverte> routes,
     this.enCours = false,
     this.message,
+    this.progression,
   }) : passeurs = List.unmodifiable(passeurs),
        routes = List.unmodifiable(routes);
 
@@ -36,7 +37,8 @@ class TraverseesPret extends TraverseesState {
   final List<RouteOuverte> routes;
   final bool enCours;
   final String? message;
+  final String? progression;
 
   @override
-  List<Object?> get props => [passeurs, routes, enCours, message];
+  List<Object?> get props => [passeurs, routes, enCours, message, progression];
 }

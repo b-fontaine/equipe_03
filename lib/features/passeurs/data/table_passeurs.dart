@@ -23,4 +23,9 @@ class Passeurs extends Table {
   IntColumn get rang => integer()
       .withDefault(const Constant(1))
       .check(rang.isBiggerOrEqualValue(1))();
+
+  /// Renom cumulé, initialisé à zéro lors de l'inscription.
+  IntColumn get renom => integer()
+      .withDefault(const Constant(0))
+      .check(renom.isBiggerOrEqualValue(0))();
 }
