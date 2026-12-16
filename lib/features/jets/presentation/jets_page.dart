@@ -4,6 +4,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/di/injection.dart';
 import '../../../core/presentation/selecteur_de_role.dart';
+import '../../passeurs/presentation/inscription_cubit.dart';
+import '../../passeurs/presentation/inscription_page.dart';
 import '../../routes/presentation/routes_cubit.dart';
 import '../../routes/presentation/routes_page.dart';
 import '../domain/entities/jet.dart';
@@ -68,6 +70,18 @@ class _Contenu extends StatelessWidget {
               OutlinedButton(
                 onPressed: cubit.vider,
                 child: const Text('Vider l’historique'),
+              ),
+              OutlinedButton(
+                key: const Key('ouvrir_inscription'),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => BlocProvider(
+                      create: (_) => sl<InscriptionCubit>(),
+                      child: const InscriptionPage(),
+                    ),
+                  ),
+                ),
+                child: const Text('Inscrire un passeur'),
               ),
               OutlinedButton(
                 key: const Key('ouvrir_routes'),

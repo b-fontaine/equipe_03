@@ -291,11 +291,11 @@ class JetsCompanion extends UpdateCompanion<JetsData> {
   }
 }
 
-class Routes extends Table with TableInfo<Routes, RoutesData> {
+class Passeurs extends Table with TableInfo<Passeurs, PasseursData> {
   @override
   final GeneratedDatabase attachedDatabase;
   final String? _alias;
-  Routes(this.attachedDatabase, [this._alias]);
+  Passeurs(this.attachedDatabase, [this._alias]);
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
     'id',
     aliasedName,
@@ -305,135 +305,129 @@ class Routes extends Table with TableInfo<Routes, RoutesData> {
     requiredDuringInsert: false,
     $customConstraints: 'NOT NULL PRIMARY KEY AUTOINCREMENT',
   );
-  late final GeneratedColumn<String> natureDuPeril = GeneratedColumn<String>(
-    'nature_du_peril',
+  late final GeneratedColumn<String> nom = GeneratedColumn<String>(
+    'nom',
     aliasedName,
     false,
     type: DriftSqlType.string,
     requiredDuringInsert: true,
-    $customConstraints:
-        'NOT NULL CHECK (nature_du_peril IN (\'bete\', \'faction\'))',
+    $customConstraints: 'NOT NULL',
   );
-  late final GeneratedColumn<int> peril = GeneratedColumn<int>(
-    'peril',
+  late final GeneratedColumn<String> voie = GeneratedColumn<String>(
+    'voie',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+    $customConstraints: 'NOT NULL',
+  );
+  late final GeneratedColumn<int> souffle = GeneratedColumn<int>(
+    'souffle',
     aliasedName,
     false,
     type: DriftSqlType.int,
     requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL CHECK (peril >= 1)',
+    $customConstraints: 'NOT NULL CHECK (souffle >= 0)',
   );
-  late final GeneratedColumn<int> usure = GeneratedColumn<int>(
-    'usure',
+  late final GeneratedColumn<int> rang = GeneratedColumn<int>(
+    'rang',
     aliasedName,
     false,
     type: DriftSqlType.int,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL CHECK (usure >= 0)',
-  );
-  late final GeneratedColumn<int> renomPromis = GeneratedColumn<int>(
-    'renom_promis',
-    aliasedName,
-    false,
-    type: DriftSqlType.int,
-    requiredDuringInsert: true,
-    $customConstraints: 'NOT NULL CHECK (renom_promis >= 0)',
+    requiredDuringInsert: false,
+    $customConstraints: 'NOT NULL DEFAULT 1 CHECK (rang >= 1)',
+    defaultValue: const CustomExpression('1'),
   );
   @override
-  List<GeneratedColumn> get $columns => [
-    id,
-    natureDuPeril,
-    peril,
-    usure,
-    renomPromis,
-  ];
+  List<GeneratedColumn> get $columns => [id, nom, voie, souffle, rang];
   @override
   String get aliasedName => _alias ?? actualTableName;
   @override
   String get actualTableName => $name;
-  static const String $name = 'routes';
+  static const String $name = 'passeurs';
   @override
   Set<GeneratedColumn> get $primaryKey => {id};
   @override
-  RoutesData map(Map<String, dynamic> data, {String? tablePrefix}) {
+  PasseursData map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
-    return RoutesData(
+    return PasseursData(
       id: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}id'],
       )!,
-      natureDuPeril: attachedDatabase.typeMapping.read(
+      nom: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
-        data['${effectivePrefix}nature_du_peril'],
+        data['${effectivePrefix}nom'],
       )!,
-      peril: attachedDatabase.typeMapping.read(
-        DriftSqlType.int,
-        data['${effectivePrefix}peril'],
+      voie: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}voie'],
       )!,
-      usure: attachedDatabase.typeMapping.read(
+      souffle: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
-        data['${effectivePrefix}usure'],
+        data['${effectivePrefix}souffle'],
       )!,
-      renomPromis: attachedDatabase.typeMapping.read(
+      rang: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
-        data['${effectivePrefix}renom_promis'],
+        data['${effectivePrefix}rang'],
       )!,
     );
   }
 
   @override
-  Routes createAlias(String alias) {
-    return Routes(attachedDatabase, alias);
+  Passeurs createAlias(String alias) {
+    return Passeurs(attachedDatabase, alias);
   }
 
   @override
   bool get dontWriteConstraints => true;
 }
 
-class RoutesData extends DataClass implements Insertable<RoutesData> {
+class PasseursData extends DataClass implements Insertable<PasseursData> {
   final int id;
-  final String natureDuPeril;
-  final int peril;
-  final int usure;
-  final int renomPromis;
-  const RoutesData({
+  final String nom;
+  final String voie;
+  final int souffle;
+  final int rang;
+  const PasseursData({
     required this.id,
-    required this.natureDuPeril,
-    required this.peril,
-    required this.usure,
-    required this.renomPromis,
+    required this.nom,
+    required this.voie,
+    required this.souffle,
+    required this.rang,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
     map['id'] = Variable<int>(id);
-    map['nature_du_peril'] = Variable<String>(natureDuPeril);
-    map['peril'] = Variable<int>(peril);
-    map['usure'] = Variable<int>(usure);
-    map['renom_promis'] = Variable<int>(renomPromis);
+    map['nom'] = Variable<String>(nom);
+    map['voie'] = Variable<String>(voie);
+    map['souffle'] = Variable<int>(souffle);
+    map['rang'] = Variable<int>(rang);
     return map;
   }
 
-  RoutesCompanion toCompanion(bool nullToAbsent) {
-    return RoutesCompanion(
+  PasseursCompanion toCompanion(bool nullToAbsent) {
+    return PasseursCompanion(
       id: Value(id),
-      natureDuPeril: Value(natureDuPeril),
-      peril: Value(peril),
-      usure: Value(usure),
-      renomPromis: Value(renomPromis),
+      nom: Value(nom),
+      voie: Value(voie),
+      souffle: Value(souffle),
+      rang: Value(rang),
     );
   }
 
-  factory RoutesData.fromJson(
+  factory PasseursData.fromJson(
     Map<String, dynamic> json, {
     ValueSerializer? serializer,
   }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
-    return RoutesData(
+    return PasseursData(
       id: serializer.fromJson<int>(json['id']),
-      natureDuPeril: serializer.fromJson<String>(json['natureDuPeril']),
-      peril: serializer.fromJson<int>(json['peril']),
-      usure: serializer.fromJson<int>(json['usure']),
-      renomPromis: serializer.fromJson<int>(json['renomPromis']),
+      nom: serializer.fromJson<String>(json['nom']),
+      voie: serializer.fromJson<String>(json['voie']),
+      souffle: serializer.fromJson<int>(json['souffle']),
+      rang: serializer.fromJson<int>(json['rang']),
     );
   }
   @override
@@ -441,117 +435,112 @@ class RoutesData extends DataClass implements Insertable<RoutesData> {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return <String, dynamic>{
       'id': serializer.toJson<int>(id),
-      'natureDuPeril': serializer.toJson<String>(natureDuPeril),
-      'peril': serializer.toJson<int>(peril),
-      'usure': serializer.toJson<int>(usure),
-      'renomPromis': serializer.toJson<int>(renomPromis),
+      'nom': serializer.toJson<String>(nom),
+      'voie': serializer.toJson<String>(voie),
+      'souffle': serializer.toJson<int>(souffle),
+      'rang': serializer.toJson<int>(rang),
     };
   }
 
-  RoutesData copyWith({
+  PasseursData copyWith({
     int? id,
-    String? natureDuPeril,
-    int? peril,
-    int? usure,
-    int? renomPromis,
-  }) => RoutesData(
+    String? nom,
+    String? voie,
+    int? souffle,
+    int? rang,
+  }) => PasseursData(
     id: id ?? this.id,
-    natureDuPeril: natureDuPeril ?? this.natureDuPeril,
-    peril: peril ?? this.peril,
-    usure: usure ?? this.usure,
-    renomPromis: renomPromis ?? this.renomPromis,
+    nom: nom ?? this.nom,
+    voie: voie ?? this.voie,
+    souffle: souffle ?? this.souffle,
+    rang: rang ?? this.rang,
   );
-  RoutesData copyWithCompanion(RoutesCompanion data) {
-    return RoutesData(
+  PasseursData copyWithCompanion(PasseursCompanion data) {
+    return PasseursData(
       id: data.id.present ? data.id.value : this.id,
-      natureDuPeril: data.natureDuPeril.present
-          ? data.natureDuPeril.value
-          : this.natureDuPeril,
-      peril: data.peril.present ? data.peril.value : this.peril,
-      usure: data.usure.present ? data.usure.value : this.usure,
-      renomPromis: data.renomPromis.present
-          ? data.renomPromis.value
-          : this.renomPromis,
+      nom: data.nom.present ? data.nom.value : this.nom,
+      voie: data.voie.present ? data.voie.value : this.voie,
+      souffle: data.souffle.present ? data.souffle.value : this.souffle,
+      rang: data.rang.present ? data.rang.value : this.rang,
     );
   }
 
   @override
   String toString() {
-    return (StringBuffer('RoutesData(')
+    return (StringBuffer('PasseursData(')
           ..write('id: $id, ')
-          ..write('natureDuPeril: $natureDuPeril, ')
-          ..write('peril: $peril, ')
-          ..write('usure: $usure, ')
-          ..write('renomPromis: $renomPromis')
+          ..write('nom: $nom, ')
+          ..write('voie: $voie, ')
+          ..write('souffle: $souffle, ')
+          ..write('rang: $rang')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode => Object.hash(id, natureDuPeril, peril, usure, renomPromis);
+  int get hashCode => Object.hash(id, nom, voie, souffle, rang);
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
-      (other is RoutesData &&
+      (other is PasseursData &&
           other.id == this.id &&
-          other.natureDuPeril == this.natureDuPeril &&
-          other.peril == this.peril &&
-          other.usure == this.usure &&
-          other.renomPromis == this.renomPromis);
+          other.nom == this.nom &&
+          other.voie == this.voie &&
+          other.souffle == this.souffle &&
+          other.rang == this.rang);
 }
 
-class RoutesCompanion extends UpdateCompanion<RoutesData> {
+class PasseursCompanion extends UpdateCompanion<PasseursData> {
   final Value<int> id;
-  final Value<String> natureDuPeril;
-  final Value<int> peril;
-  final Value<int> usure;
-  final Value<int> renomPromis;
-  const RoutesCompanion({
+  final Value<String> nom;
+  final Value<String> voie;
+  final Value<int> souffle;
+  final Value<int> rang;
+  const PasseursCompanion({
     this.id = const Value.absent(),
-    this.natureDuPeril = const Value.absent(),
-    this.peril = const Value.absent(),
-    this.usure = const Value.absent(),
-    this.renomPromis = const Value.absent(),
+    this.nom = const Value.absent(),
+    this.voie = const Value.absent(),
+    this.souffle = const Value.absent(),
+    this.rang = const Value.absent(),
   });
-  RoutesCompanion.insert({
+  PasseursCompanion.insert({
     this.id = const Value.absent(),
-    required String natureDuPeril,
-    required int peril,
-    required int usure,
-    required int renomPromis,
-  }) : natureDuPeril = Value(natureDuPeril),
-       peril = Value(peril),
-       usure = Value(usure),
-       renomPromis = Value(renomPromis);
-  static Insertable<RoutesData> custom({
+    required String nom,
+    required String voie,
+    required int souffle,
+    this.rang = const Value.absent(),
+  }) : nom = Value(nom),
+       voie = Value(voie),
+       souffle = Value(souffle);
+  static Insertable<PasseursData> custom({
     Expression<int>? id,
-    Expression<String>? natureDuPeril,
-    Expression<int>? peril,
-    Expression<int>? usure,
-    Expression<int>? renomPromis,
+    Expression<String>? nom,
+    Expression<String>? voie,
+    Expression<int>? souffle,
+    Expression<int>? rang,
   }) {
     return RawValuesInsertable({
       if (id != null) 'id': id,
-      if (natureDuPeril != null) 'nature_du_peril': natureDuPeril,
-      if (peril != null) 'peril': peril,
-      if (usure != null) 'usure': usure,
-      if (renomPromis != null) 'renom_promis': renomPromis,
+      if (nom != null) 'nom': nom,
+      if (voie != null) 'voie': voie,
+      if (souffle != null) 'souffle': souffle,
+      if (rang != null) 'rang': rang,
     });
   }
 
-  RoutesCompanion copyWith({
+  PasseursCompanion copyWith({
     Value<int>? id,
-    Value<String>? natureDuPeril,
-    Value<int>? peril,
-    Value<int>? usure,
-    Value<int>? renomPromis,
+    Value<String>? nom,
+    Value<String>? voie,
+    Value<int>? souffle,
+    Value<int>? rang,
   }) {
-    return RoutesCompanion(
+    return PasseursCompanion(
       id: id ?? this.id,
-      natureDuPeril: natureDuPeril ?? this.natureDuPeril,
-      peril: peril ?? this.peril,
-      usure: usure ?? this.usure,
-      renomPromis: renomPromis ?? this.renomPromis,
+      nom: nom ?? this.nom,
+      voie: voie ?? this.voie,
+      souffle: souffle ?? this.souffle,
+      rang: rang ?? this.rang,
     );
   }
 
@@ -561,29 +550,29 @@ class RoutesCompanion extends UpdateCompanion<RoutesData> {
     if (id.present) {
       map['id'] = Variable<int>(id.value);
     }
-    if (natureDuPeril.present) {
-      map['nature_du_peril'] = Variable<String>(natureDuPeril.value);
+    if (nom.present) {
+      map['nom'] = Variable<String>(nom.value);
     }
-    if (peril.present) {
-      map['peril'] = Variable<int>(peril.value);
+    if (voie.present) {
+      map['voie'] = Variable<String>(voie.value);
     }
-    if (usure.present) {
-      map['usure'] = Variable<int>(usure.value);
+    if (souffle.present) {
+      map['souffle'] = Variable<int>(souffle.value);
     }
-    if (renomPromis.present) {
-      map['renom_promis'] = Variable<int>(renomPromis.value);
+    if (rang.present) {
+      map['rang'] = Variable<int>(rang.value);
     }
     return map;
   }
 
   @override
   String toString() {
-    return (StringBuffer('RoutesCompanion(')
+    return (StringBuffer('PasseursCompanion(')
           ..write('id: $id, ')
-          ..write('natureDuPeril: $natureDuPeril, ')
-          ..write('peril: $peril, ')
-          ..write('usure: $usure, ')
-          ..write('renomPromis: $renomPromis')
+          ..write('nom: $nom, ')
+          ..write('voie: $voie, ')
+          ..write('souffle: $souffle, ')
+          ..write('rang: $rang')
           ..write(')'))
         .toString();
   }
@@ -592,12 +581,12 @@ class RoutesCompanion extends UpdateCompanion<RoutesData> {
 class DatabaseAtV2 extends GeneratedDatabase {
   DatabaseAtV2(QueryExecutor e) : super(e);
   late final Jets jets = Jets(this);
-  late final Routes routes = Routes(this);
+  late final Passeurs passeurs = Passeurs(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
   @override
-  List<DatabaseSchemaEntity> get allSchemaEntities => [jets, routes];
+  List<DatabaseSchemaEntity> get allSchemaEntities => [jets, passeurs];
   @override
   int get schemaVersion => 2;
 }

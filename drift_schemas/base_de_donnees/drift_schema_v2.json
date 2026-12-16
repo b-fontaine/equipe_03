@@ -124,7 +124,7 @@
       "references": [],
       "type": "table",
       "data": {
-        "name": "routes",
+        "name": "passeurs",
         "was_declared_in_moor": false,
         "columns": [
           {
@@ -144,32 +144,28 @@
             ]
           },
           {
-            "name": "nature_du_peril",
-            "getter_name": "natureDuPeril",
+            "name": "nom",
+            "getter_name": "nom",
             "moor_type": "string",
             "nullable": false,
             "customConstraints": null,
             "default_dart": null,
             "default_client_dart": null,
-            "dsl_features": [
-              {
-                "check": {
-                  "dart_expression": {
-                    "elements": [
-                      {
-                        "lexeme": "natureDuPeril",
-                        "tag": "natureDuPeril"
-                      },
-                      ".isIn(['bete','faction'])"
-                    ]
-                  }
-                }
-              }
-            ]
+            "dsl_features": []
           },
           {
-            "name": "peril",
-            "getter_name": "peril",
+            "name": "voie",
+            "getter_name": "voie",
+            "moor_type": "string",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": null,
+            "default_client_dart": null,
+            "dsl_features": []
+          },
+          {
+            "name": "souffle",
+            "getter_name": "souffle",
             "moor_type": "int",
             "nullable": false,
             "customConstraints": null,
@@ -186,68 +182,39 @@
                       },
                       "(",
                       {
-                        "lexeme": "peril",
-                        "tag": "peril"
+                        "lexeme": "souffle",
+                        "tag": "souffle"
+                      },
+                      ").isBiggerOrEqualValue(0)"
+                    ]
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "rang",
+            "getter_name": "rang",
+            "moor_type": "int",
+            "nullable": false,
+            "customConstraints": null,
+            "default_dart": "const CustomExpression('1')",
+            "default_client_dart": null,
+            "dsl_features": [
+              {
+                "check": {
+                  "dart_expression": {
+                    "elements": [
+                      {
+                        "lexeme": "ComparableExpr",
+                        "import_uri": "package:drift/src/runtime/query_builder/query_builder.dart"
+                      },
+                      "(",
+                      {
+                        "lexeme": "rang",
+                        "tag": "rang"
                       },
                       ").isBiggerOrEqualValue(1)"
-                    ]
-                  }
-                }
-              }
-            ]
-          },
-          {
-            "name": "usure",
-            "getter_name": "usure",
-            "moor_type": "int",
-            "nullable": false,
-            "customConstraints": null,
-            "default_dart": null,
-            "default_client_dart": null,
-            "dsl_features": [
-              {
-                "check": {
-                  "dart_expression": {
-                    "elements": [
-                      {
-                        "lexeme": "ComparableExpr",
-                        "import_uri": "package:drift/src/runtime/query_builder/query_builder.dart"
-                      },
-                      "(",
-                      {
-                        "lexeme": "usure",
-                        "tag": "usure"
-                      },
-                      ").isBiggerOrEqualValue(0)"
-                    ]
-                  }
-                }
-              }
-            ]
-          },
-          {
-            "name": "renom_promis",
-            "getter_name": "renomPromis",
-            "moor_type": "int",
-            "nullable": false,
-            "customConstraints": null,
-            "default_dart": null,
-            "default_client_dart": null,
-            "dsl_features": [
-              {
-                "check": {
-                  "dart_expression": {
-                    "elements": [
-                      {
-                        "lexeme": "ComparableExpr",
-                        "import_uri": "package:drift/src/runtime/query_builder/query_builder.dart"
-                      },
-                      "(",
-                      {
-                        "lexeme": "renomPromis",
-                        "tag": "renomPromis"
-                      },
-                      ").isBiggerOrEqualValue(0)"
                     ]
                   }
                 }
@@ -272,11 +239,11 @@
       ]
     },
     {
-      "name": "routes",
+      "name": "passeurs",
       "sql": [
         {
           "dialect": "sqlite",
-          "sql": "CREATE TABLE IF NOT EXISTS \"routes\" (\"id\" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, \"nature_du_peril\" TEXT NOT NULL CHECK(\"nature_du_peril\" IN ('bete', 'faction')), \"peril\" INTEGER NOT NULL CHECK(\"peril\" >= 1), \"usure\" INTEGER NOT NULL CHECK(\"usure\" >= 0), \"renom_promis\" INTEGER NOT NULL CHECK(\"renom_promis\" >= 0));"
+          "sql": "CREATE TABLE IF NOT EXISTS \"passeurs\" (\"id\" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT, \"nom\" TEXT NOT NULL, \"voie\" TEXT NOT NULL, \"souffle\" INTEGER NOT NULL CHECK(\"souffle\" >= 0), \"rang\" INTEGER NOT NULL DEFAULT 1 CHECK(\"rang\" >= 1));"
         }
       ]
     }
