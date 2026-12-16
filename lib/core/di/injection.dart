@@ -13,6 +13,7 @@ import '../../features/passeurs/data/passeurs_repository_drift.dart';
 import '../../features/passeurs/domain/repositories/passeurs_repository.dart';
 import '../../features/passeurs/domain/usecases/inscrire_un_passeur.dart';
 import '../../features/passeurs/presentation/inscription_cubit.dart';
+import '../../features/traversees/domain/usecases/juger_une_traversee.dart';
 import '../data/base_de_donnees.dart';
 import '../data/horloge_systeme.dart';
 import '../domain/roles/utilisateur_courant.dart';
@@ -62,4 +63,7 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
   sl.registerFactory<InscriptionCubit>(
     () => InscriptionCubit(inscrireUnPasseur: sl()),
   );
+
+  // Feature traversees : domain seulement (pas de données pour la story 3).
+  sl.registerFactory<JugerUneTraversee>(() => JugerUneTraversee(sl()));
 }
