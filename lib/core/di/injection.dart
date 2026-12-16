@@ -16,6 +16,7 @@ import '../../features/passeurs/domain/usecases/consulter_la_fiche.dart';
 import '../../features/passeurs/domain/usecases/inscrire_un_passeur.dart';
 import '../../features/passeurs/domain/usecases/lister_les_passeurs.dart';
 import '../../features/passeurs/domain/usecases/lister_les_passeurs_epuises.dart';
+import '../../features/passeurs/domain/usecases/lister_les_passeurs_qui_changent_de_rang.dart';
 import '../../features/passeurs/domain/usecases/modifier_un_passeur.dart';
 import '../../features/passeurs/domain/usecases/supprimer_un_passeur.dart';
 import '../../features/passeurs/presentation/inscription_cubit.dart';
@@ -78,6 +79,9 @@ void configurerDependances({BaseDeDonnees? base, SourceDeHasard? hasard}) {
   sl.registerFactory<ListerLesPasseurs>(() => ListerLesPasseurs(sl()));
   sl.registerFactory<ListerLesPasseursEpuises>(
     () => ListerLesPasseursEpuises(sl(), sl()),
+  );
+  sl.registerFactory<ListerLesPasseursQuiChangentDeRang>(
+    () => ListerLesPasseursQuiChangentDeRang(sl(), sl()),
   );
   sl.registerFactory<ConsulterLaFiche>(() => ConsulterLaFiche(sl(), sl()));
   sl.registerFactory<AccorderUnRepos>(() => AccorderUnRepos(sl(), sl()));
