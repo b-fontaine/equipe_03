@@ -56,7 +56,7 @@ void main() {
         const Passeur(nom: 'Ysolde', voie: 'Brume', souffle: 12),
       );
 
-      final registre = await repository.lireTous();
+      final registre = await repository.lister();
 
       expect(registre.map((p) => p.nom), ['Ondine', 'Ysolde']);
     },
@@ -100,6 +100,6 @@ void main() {
 
     await repository.supprimer(inscrit.id!);
 
-    expect(await repository.lireTous(), isEmpty);
+    expect(await repository.lister(), isEmpty);
   });
 }

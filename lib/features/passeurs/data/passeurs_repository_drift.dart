@@ -26,10 +26,10 @@ class PasseursRepositoryDrift implements PasseursRepository {
   }
 
   @override
-  Future<List<Passeur>> lireTous() async {
-    final lignes = await (_base.select(
-      _base.passeurs,
-    )..orderBy([(t) => OrderingTerm.asc(t.id)])).get();
+  Future<List<Passeur>> lister() async {
+    final lecture = _base.select(_base.passeurs)
+      ..orderBy([(ligne) => OrderingTerm.asc(ligne.id)]);
+    final lignes = await lecture.get();
     return lignes.map(_versEntite).toList();
   }
 
@@ -62,6 +62,27 @@ class PasseursRepositoryDrift implements PasseursRepository {
   @override
   Future<void> supprimer(int id) =>
       (_base.delete(_base.passeurs)..where((t) => t.id.equals(id))).go();
+
+  @override
+  Future<T> modifierSouffle<T>(
+    int id,
+    ({int souffle, T resultat}) Function(Passeur) calculer,
+  ) => _base.transaction(() async {
+    final lecture = _base.select(_base.passeurs)
+      ..where((ligne) => ligne.id.equals(id));
+    final ligne = await lecture.getSingleOrNull();
+    if (ligne == null) throw const PasseurIntrouvable();
+
+    final changement = calculer(_versEntite(ligne));
+    if (changement.souffle != ligne.souffle) {
+      final ecriture = _base.update(_base.passeurs)
+        ..where((passeur) => passeur.id.equals(id));
+      await ecriture.write(
+        PasseursCompanion(souffle: Value(changement.souffle)),
+      );
+    }
+    return changement.resultat;
+  });
 
   Passeur _versEntite(PasseurLigne ligne) => Passeur(
     id: ligne.id,

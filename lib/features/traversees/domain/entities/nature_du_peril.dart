@@ -1,2 +1,2 @@
-// Nature du péril d'une route. Le domaine ne connaît que ces codes ; les libellés affichés sont dans lexique.dart.
-enum NatureDuPeril { bete, faction }
+export '../../../routes/domain/entities/nature_du_peril.dart'
+    show NatureDuPeril;

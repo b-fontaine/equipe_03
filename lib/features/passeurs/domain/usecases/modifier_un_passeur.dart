@@ -6,16 +6,6 @@ import '../entities/passeur.dart';
 import '../regles/droit_de_modifier.dart';
 import '../repositories/passeurs_repository.dart';
 
-/// Erreur levée quand la fiche à modifier n'existe pas au registre.
-class PasseurIntrouvable implements Exception {
-  const PasseurIntrouvable(this.id);
-
-  final int id;
-
-  @override
-  String toString() => 'Passeur introuvable : fiche $id.';
-}
-
 class ModifierUnPasseur {
   ModifierUnPasseur(this._repository, this._utilisateur);
 
@@ -36,7 +26,7 @@ class ModifierUnPasseur {
     }
     final fiche = await _repository.lireParId(id);
     if (fiche == null) {
-      throw PasseurIntrouvable(id);
+      throw const PasseurIntrouvable();
     }
     // La propriété se vérifie sur la fiche enregistrée et sur la version demandée :
     // un passeur ne peut donc pas changer le nom de sa fiche.

@@ -5,6 +5,7 @@ import 'package:projet_fil_rouge/core/domain/roles/require_role.dart';
 import 'package:projet_fil_rouge/core/domain/roles/role.dart';
 import 'package:projet_fil_rouge/core/domain/roles/utilisateur_courant.dart';
 import 'package:projet_fil_rouge/features/passeurs/domain/entities/passeur.dart';
+import 'package:projet_fil_rouge/features/passeurs/domain/repositories/passeurs_repository.dart';
 import 'package:projet_fil_rouge/features/passeurs/domain/usecases/modifier_un_passeur.dart';
 
 import '../../../../helpers/fausses_pieces.dart';
